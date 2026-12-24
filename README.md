@@ -1,4 +1,4 @@
-# ViewMei
+# ViewMei - markdown viewer for mac
 
 한글과 표가 많은 Markdown 문서를 읽기 위한 뷰어입니다. **독립 앱과 Finder Quick Look은 macOS 전용**입니다. **Codex 플러그인은 macOS와 Windows**에서 같은 소스로 설치하며, 대화 옆에서 에이전트가 작성한 문서를 읽을 수 있습니다.
 
