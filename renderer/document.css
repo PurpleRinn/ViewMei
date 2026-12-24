@@ -1,0 +1,259 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fff;
+  --fg: #22252a;
+  --muted: #586271;
+  --line: #dfe3e8;
+  --subtle: #f5f7f9;
+  --accent: #18569f;
+  --tint: #eff6ff;
+  --hover: #e9edf2;
+  --ui: -apple-system, BlinkMacSystemFont, Pretendard, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1d1e21;
+    --fg: #eceef1;
+    --muted: #bec5d0;
+    --line: #41454c;
+    --subtle: #272a2f;
+    --accent: #97c6ff;
+    --tint: #223247;
+    --hover: #373c45;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--fg);
+  background: var(--bg);
+  font: 14px/1.5 var(--ui);
+}
+article {
+  font:
+    400 var(--size, 16px)/1.75 Pretendard,
+    'Apple SD Gothic Neo',
+    system-ui,
+    sans-serif;
+  max-width: 996px;
+  margin: auto;
+  padding: clamp(22px, 4%, 40px) clamp(18px, 5%, 48px) 80px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  letter-spacing: -0.012em;
+}
+article > :not(.table, pre) {
+  max-width: 760px;
+  margin-inline: auto;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: 1.42;
+  letter-spacing: -0.028em;
+  margin: 1.65em 0 0.7em;
+  scroll-margin-top: 22px;
+}
+h1 {
+  font-size: 1.875em;
+}
+h2 {
+  font-size: 1.375em;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.43em;
+  margin-top: 1.9em;
+}
+h3 {
+  font-size: 1.125em;
+}
+h4,
+h5,
+h6 {
+  font-size: 1em;
+}
+article > :first-child {
+  margin-top: 0;
+}
+p,
+ul,
+ol,
+pre,
+blockquote,
+dl {
+  margin: 0 0 1em;
+}
+article:empty:before {
+  content: '내용이 없는 문서입니다.';
+  color: var(--muted);
+}
+ul,
+ol {
+  padding-left: 1.5em;
+}
+li {
+  margin: 0.45em 0;
+}
+li p {
+  margin-bottom: 0.45em;
+}
+.task {
+  list-style: none;
+}
+.task input {
+  width: 1em;
+  height: 1em;
+  font-size: inherit;
+  margin: 0 0.5em 0 -1.5em;
+  vertical-align: -0.13em;
+}
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+pre,
+code {
+  font:
+    0.9em/1.65 ui-monospace,
+    Menlo,
+    monospace;
+  background: var(--subtle);
+  border-radius: 0.35em;
+}
+code {
+  padding: 0.15em 0.3em;
+}
+pre {
+  overflow: auto;
+  padding: 1em 1.2em;
+}
+pre code {
+  padding: 0;
+  font-size: inherit;
+}
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 2em 0;
+}
+.meta {
+  font-size: 0.875em;
+  color: var(--muted);
+  margin-bottom: 1.6em;
+}
+h1:has(+ .meta) {
+  margin-bottom: 0.2em;
+}
+summary {
+  cursor: pointer;
+  width: fit-content;
+}
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.3em 1em;
+  margin-top: 0.6em;
+}
+dd {
+  margin: 0;
+}
+dt {
+  font-weight: 600;
+}
+blockquote {
+  padding: 0.8em 1.2em;
+  border-left: 3px solid var(--muted);
+  background: var(--subtle);
+  border-radius: 0 8px 8px 0;
+}
+blockquote > :last-child {
+  margin-bottom: 0;
+}
+.callout:not(.info) {
+  background: var(--tint);
+  border-color: var(--accent);
+}
+.callout-title {
+  display: block;
+  margin-bottom: 0.25em;
+  color: var(--accent);
+}
+.info .callout-title {
+  color: var(--fg);
+}
+.warning,
+.caution {
+  --accent: light-dark(#914609, #ffbe79);
+  --tint: light-dark(#fff6e9, #412f24);
+}
+.table {
+  max-width: 100%;
+  overflow: auto;
+  margin: 0 0 1.3em;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9375em;
+  line-height: 1.62;
+  text-align: left;
+}
+td,
+th {
+  vertical-align: top;
+  padding: 0.7em 0.9em;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  min-width: 6em;
+}
+tr > :last-child {
+  border-right: 0;
+}
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+th {
+  background: var(--subtle);
+  font-weight: 650;
+}
+td:first-child {
+  font-weight: 550;
+  min-width: 7em;
+}
+.table td.prose {
+  min-width: 12em;
+}
+.table td.short {
+  white-space: nowrap;
+}
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+.image-alt {
+  color: var(--muted);
+}
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.55em;
+  }
+}
+@media print {
+  article {
+    padding: 0;
+  }
+  .table,
+  pre {
+    overflow: visible;
+  }
+  pre {
+    white-space: pre-wrap;
+  }
+}

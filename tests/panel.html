@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8">
+<iframe width="400" height="660"></iframe>
+<script>
+const panel=document.querySelector('iframe')
+const uri='codex-resource://test/meeting'
+let text='# 첫 문서\n\n|원본|설명|\n|---|---|\n|한글|본문|'
+let subscribed=false
+const send=m=>panel.contentWindow.postMessage({jsonrpc:'2.0',...m},'*')
+const update=()=>{text='# 새 문서';if(subscribed)send({method:'notifications/resources/updated',params:{uri}})}
+window.onmessage=({data:m})=>{
+  if(!m.method)return
+  const reply=result=>send({id:m.id,result})
+  switch(m.method){
+    case 'ui/initialize':
+      reply({protocolVersion:m.params.protocolVersion,hostInfo:{name:'mock',version:'1.0'},hostCapabilities:{serverResources:{},experimental:{'openai/resource':{}}},hostContext:{theme:'light',displayMode:'inline'}})
+      break
+    case 'ui/notifications/initialized':
+      send({method:'ui/notifications/tool-input',params:{arguments:{file:{name:'한글.md',resourceUri:uri}}}})
+      break
+    case 'resources/subscribe':subscribed=true;reply({});break
+    case 'resources/unsubscribe':subscribed=false;reply({});break
+    case 'resources/read':if(m.params.uri===uri)reply({contents:[{uri,mimeType:'text/markdown',text}]});break
+  }
+}
+window.errors=[]
+panel.srcdoc=__PANEL__
+</script>
