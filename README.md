@@ -4,7 +4,7 @@ ViewMei는 한글과 표가 많은 Markdown 문서를 위한 읽기 전용 뷰�
 
 | [Mac 앱 + Quick Look](#macos-앱과-quick-look) | [Codex · macOS](#macos-터미널) | [Codex · Windows](#windows-powershell) |
 | :---: | :---: | :---: |
-| [DMG 다운로드](https://github.com/PurpleRinn/ViewMei/releases/download/v0.1.2/ViewMei-0.1.2-arm64.dmg) | 터미널에서 설치 | PowerShell에서 설치 · 실험적 지원 |
+| [Apple Silicon용 DMG 다운로드](https://github.com/PurpleRinn/ViewMei/releases/download/v0.1.2/ViewMei-0.1.2-arm64.dmg) | 터미널에서 설치 | PowerShell에서 설치 · 실험적 지원 |
 
 ![macOS 앱에서 reading.md를 연 실제 화면. 문서 요약과 설명 열이 넓은 데이터베이스 표, 체크리스트가 보입니다.](docs/images/reading.png)
 
