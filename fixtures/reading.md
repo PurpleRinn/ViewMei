@@ -29,4 +29,4 @@ SELECT id, display_name, created_at FROM members ORDER BY created_at DESC;
 
 ## 변경 내역
 
-테스트 완료 · 파일 변경 감지가 동작했습니다.
+표시 이름이 비어 있을 때 적용할 기본값을 추가했습니다.
