@@ -1,8 +1,10 @@
 # ViewMei
 
-한글과 표가 많은 Markdown 문서를 읽기 위한 **macOS 뷰어**입니다. Finder에서 스페이스바로 미리 보거나 Codex 대화 옆에서 에이전트가 작성한 문서를 읽을 수 있습니다.
+한글과 표가 많은 Markdown 문서를 읽기 위한 뷰어입니다. **독립 앱과 Finder Quick Look은 macOS 전용**입니다. **Codex 플러그인은 macOS와 Windows**에서 같은 소스로 설치하며, 대화 옆에서 에이전트가 작성한 문서를 읽을 수 있습니다.
 
-[macOS용 DMG 다운로드](https://github.com/PurpleRinn/ViewMei/releases/download/v0.1.2/ViewMei-0.1.2-arm64.dmg) · [Codex 플러그인 설치](#codex-플러그인) · [예제 문서](fixtures/reading.md)
+| [Mac 앱 + Quick Look](#macos-앱과-quick-look) | [Codex · macOS](#macos-터미널) | [Codex · Windows](#windows-powershell) |
+| :---: | :---: | :---: |
+| [DMG 다운로드](https://github.com/PurpleRinn/ViewMei/releases/download/v0.1.2/ViewMei-0.1.2-arm64.dmg) | 터미널에서 설치 | PowerShell에서 설치 · 실기 검증 전 |
 
 ![macOS 앱에서 reading.md를 연 실제 화면. 문서 요약과 설명 열이 넓은 데이터베이스 표, 체크리스트가 보입니다.](docs/images/reading.png)
 
@@ -14,7 +16,7 @@
 | --- | --- | --- |
 | macOS 앱 | Finder의 **다음으로 열기 → ViewMei**, ⌘O 또는 파일 끌어놓기 | 저장을 감지해 본문을 갱신하고 읽던 위치를 복원합니다. |
 | Finder Quick Look | 파일을 선택하고 **스페이스바** | 미리보기를 닫고 다시 열면 최신 내용을 볼 수 있습니다. |
-| Codex 플러그인 | 대화에서 로컬 Markdown 파일 링크를 클릭하고 **ViewMei** 선택 | 변경 알림을 받으면 **새로고침** 또는 **나중에**를 선택합니다. |
+| Codex 플러그인 (macOS · Windows) | 대화에서 로컬 Markdown 파일 링크를 클릭하고 **ViewMei** 선택 | 변경 알림을 받으면 **새로고침** 또는 **나중에**를 선택합니다. |
 
 세 환경에서 같은 렌더러를 사용합니다. 원본을 수정하지 않으며 체크박스도 읽기 전용입니다.
 
@@ -51,11 +53,14 @@ Quick Look 확장은 앱에 포함되어 있습니다. 앱을 종료한 상태�
 
 ## Codex 플러그인
 
-Codex 오른쪽 패널에서 문서를 읽으려면 플러그인을 별도로 설치합니다. Mac 앱을 설치하지 않아도 됩니다. 파일 뷰어를 지원하는 Codex 데스크톱 앱, Codex CLI, Node.js 24와 npm이 필요합니다.
+Codex 오른쪽 패널에서 문서를 읽으려면 플러그인만 설치하면 됩니다. 두 운영체제 모두 파일 뷰어를 지원하는 Codex 데스크톱 앱, Codex CLI, Git, Node.js 24와 npm이 필요합니다.
 
-### 설치
+| [macOS 터미널](#macos-터미널) | [Windows PowerShell](#windows-powershell) |
+| :---: | :---: |
 
-터미널에서 다음 명령을 실행합니다. 이미 소스를 받았다면 저장소 폴더에서 `npm ci`부터 시작하세요.
+사용할 컴퓨터에서 해당 운영체제의 명령만 실행하세요. 빌드할 때 그 컴퓨터의 Node.js 경로가 플러그인 설정에 기록됩니다. 이미 소스를 받았다면 저장소 폴더에서 앞의 두 줄을 건너뛰세요.
+
+### macOS 터미널
 
 ```sh
 git clone https://github.com/PurpleRinn/ViewMei.git
@@ -66,16 +71,32 @@ codex plugin marketplace add "$PWD/build/marketplace"
 codex plugin add viewmei@viewmei-local
 ```
 
-로컬 마켓플레이스가 이 폴더를 참조합니다. 저장소를 옮기면 새 경로에서 다시 등록하세요.
+[설치 후 Codex에서 열기](#대화-옆에서-열고-기본-뷰어로-지정하기)
+
+### Windows PowerShell
+
+> Windows에서의 설치와 오른쪽 패널 동작은 아직 실기 검증 전입니다. Windows용 Node.js와 Codex CLI를 설치한 뒤 PowerShell에서 실행하세요.
+
+```powershell
+git clone https://github.com/PurpleRinn/ViewMei.git
+Set-Location ViewMei
+npm.cmd ci --ignore-scripts --no-audit --no-fund
+npm.cmd run bundle
+$marketplace = (Resolve-Path -LiteralPath '.\build\marketplace').Path
+codex plugin marketplace add "$marketplace"
+codex plugin add viewmei@viewmei-local
+```
 
 ### 대화 옆에서 열고 기본 뷰어로 지정하기
 
 1. Codex에서 이 저장소를 연 뒤 대화에 **“fixtures/reading.md 파일을 클릭할 수 있는 링크로 보여줘”**라고 요청합니다.
-2. 답변의 로컬 파일 링크를 클릭합니다. 내장 뷰어가 열리면 패널 상단의 **열기 ▾** 메뉴에서 **Open in ChatGPT → ViewMei**를 선택합니다. **다른 앱에서 열기**는 Mac의 별도 창을 엽니다.
-3. `.md` 파일 열기 권한을 묻는 경우 **항상 허용**을 선택합니다. 다른 Markdown 파일 링크를 열어 선택이 유지되는지 확인합니다. Finder의 기본 앱 설정은 바뀌지 않습니다.
+2. 답변의 로컬 파일 링크를 클릭합니다. 내장 뷰어가 열리면 패널 상단의 **열기 ▾** 메뉴에서 **Open in ChatGPT → ViewMei**를 선택합니다. **다른 앱에서 열기**는 외부 앱을 실행합니다.
+3. `.md` 파일 열기 권한을 묻는 경우 **항상 허용**을 선택합니다. 다른 Markdown 파일 링크를 열어 선택이 유지되는지 확인합니다. 운영체제의 기본 앱 설정은 바뀌지 않습니다.
 4. **목차**에서 **회원 정보**를 선택하거나 돋보기를 눌러 **회원**을 찾아보세요. 예제 문서에는 검색 결과가 네 개 있습니다.
 
-목록에 ViewMei가 없다면 Codex를 ⌘Q로 완전히 종료하고 다시 실행한 뒤 문서 링크를 다시 여세요. 메뉴 이름과 기본 선택 유지 여부는 Codex 버전에 따라 달라질 수 있습니다.
+목록에 ViewMei가 없다면 Codex를 완전히 종료하고 다시 실행한 뒤 문서 링크를 다시 여세요. 메뉴 이름과 기본 선택 유지 여부는 Codex 버전에 따라 달라질 수 있습니다.
+
+로컬 마켓플레이스가 `build/marketplace` 폴더를 참조하므로 설치 후에도 보관하세요. 저장소를 옮기면 새 위치에서 플러그인을 다시 빌드하고 등록하세요.
 
 ### 에이전트가 파일을 수정했을 때
 
