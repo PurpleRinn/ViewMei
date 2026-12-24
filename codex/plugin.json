@@ -1,6 +1,6 @@
 {
   "name":"viewmei",
-  "version":"0.1.1",
+  "version":"0.1.2",
   "description":"한글 문서와 표를 읽기 편하게 표시하는 Markdown 뷰어",
   "mcpServers":"./.mcp.json",
   "interface":{

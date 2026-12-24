@@ -15,6 +15,7 @@ test('Korean, front matter, callouts, tables, syntax and tasks', () => {
   assert.match(html, /callout-title">문서 한눈에 보기/)
   assert.match(html, /<table>/)
   assert.match(html, /class="prose"/)
+  assert.match(html, /<td class="short">VARCHAR\(80\)<\/td>/)
   assert.equal(html.match(/type="checkbox"/g).length, 3)
   assert.equal(html.match(/checked disabled/g).length, 1)
   assert.match(html, /language-sql/)

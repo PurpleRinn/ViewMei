@@ -37,16 +37,13 @@ article {
     'Apple SD Gothic Neo',
     system-ui,
     sans-serif;
-  max-width: 996px;
+  box-sizing: content-box;
+  max-width: 760px;
   margin: auto;
   padding: clamp(22px, 4%, 40px) clamp(18px, 5%, 48px) 80px;
   word-break: keep-all;
   overflow-wrap: anywhere;
   letter-spacing: -0.012em;
-}
-article > :not(.table, pre) {
-  max-width: 760px;
-  margin-inline: auto;
 }
 h1,
 h2,

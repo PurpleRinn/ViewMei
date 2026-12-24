@@ -30,11 +30,55 @@ func check(_ code: String, _ target: String, _ done: @escaping () -> Void) {
   }
   poll()
 }
+let layout = """
+  (() => {
+    const frame = selector => document.querySelector(selector).getBoundingClientRect()
+    const heading = frame('article h2')
+    const main = document.querySelector('main')
+    if (main.scrollWidth > main.clientWidth) return 'page overflow'
+    const type = document.querySelector('tbody tr:nth-child(2) td:last-child')
+    const range = document.createRange()
+    range.selectNodeContents(type)
+    if (range.getClientRects().length > 1) return 'wrapped type'
+    for (const selector of ['.callout', '.table', 'pre']) {
+      const rect = frame(selector)
+      if (Math.abs(rect.left - heading.left) > 0.5 || Math.abs(rect.right - heading.right) > 0.5)
+        return selector + ' width ' + rect.width + ' vs ' + heading.width
+    }
+    return 'aligned'
+  })()
+  """
+let widths = """
+  (() => {
+    const picker = document.querySelector('#width')
+    let previous = 0
+    for (const key of ['narrow', 'standard', 'wide', 'full', 'standard']) {
+      picker.value = key
+      picker.dispatchEvent(new Event('change'))
+      const width = document.querySelector('h2').getBoundingClientRect().width
+      if (key === 'standard' && width !== 760) return 'standard width ' + width
+      if (key !== 'standard' && width <= previous) return 'width ' + key + ' ' + width
+      if (document.querySelector('#reset').textContent !== '100%') return 'zoom changed'
+      const alignment = \(layout)
+      if (alignment !== 'aligned') return alignment
+      previous = width
+    }
+    return 'four widths'
+  })()
+  """
+viewer.window.setContentSize(NSSize(width: 1000, height: 720))
 viewer.window.orderFront(nil)
 check("document.querySelector('h1')?.textContent", "ViewMei 읽기 테스트") {
   print("first DOM", Date().timeIntervalSince(started))
-  viewer.command("index")
-  viewer.command("plus")
+  check(widths, "four widths") {
+    viewer.command("index")
+    viewer.command("plus")
+    check(layout, "aligned") {
+      checkReaderTools()
+    }
+  }
+}
+func checkReaderTools() {
   check(
     "document.querySelectorAll('nav button').length+':'+document.querySelector('#reset').textContent",
     "5:110%"

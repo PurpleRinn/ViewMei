@@ -3,7 +3,7 @@ import { OpenAIExtensions, OpenAIFileEntrypointInputSchema } from '@openai/mcp-e
 import { render } from '../renderer/core'
 import { reader } from '../renderer/reader'
 
-const app = new App({ name: 'ViewMei', version: '0.1.1' }, {}, { autoResize: false })
+const app = new App({ name: 'ViewMei', version: '0.1.2' }, {}, { autoResize: false })
 const ext = new OpenAIExtensions(app)
 let uri = '',
   generation = 0,

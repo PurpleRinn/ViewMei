@@ -8,7 +8,7 @@ def save(to, data):
 def common(name,kind,suffix=''):
     return dict(CFBundleName=name,CFBundleExecutable=name,CFBundleDisplayName=name,
         CFBundleIdentifier=identity+suffix,CFBundleInfoDictionaryVersion='6.0',CFBundlePackageType=kind,
-        CFBundleVersion='4',CFBundleShortVersionString='0.1.1',LSMinimumSystemVersion='14.0',
+        CFBundleVersion='5',CFBundleShortVersionString='0.1.2',LSMinimumSystemVersion='14.0',
         CFBundleDevelopmentRegion='ko',CFBundleLocalizations=['ko','en'])
 save(app/'Info.plist',dict(**common('ViewMei','APPL'),NSPrincipalClass='NSApplication',
     CFBundleIconFile='ViewMei.icns', NSHighResolutionCapable=True, NSAppTransportSecurity={'NSAllowsArbitraryLoads':False},

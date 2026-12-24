@@ -87,7 +87,7 @@ export function render(source: string, images = false) {
     if (t.type === 'td_open' && inline?.type === 'inline') {
       const len = inline.content.length
       if (len > 22) t.attrSet('class', 'prose')
-      else if (len <= 7) t.attrSet('class', 'short')
+      else if (len <= 7 || /^[!-~]{8,16}$/.test(inline.content)) t.attrSet('class', 'short')
     }
     if (t.type === 'heading_open') {
       const title = (inline.children || [])

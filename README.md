@@ -2,11 +2,11 @@
 
 한글과 표가 많은 Markdown 문서를 읽기 위한 **macOS 뷰어**입니다. Finder에서 스페이스바로 미리 보거나 Codex 대화 옆에서 에이전트가 작성한 문서를 읽을 수 있습니다.
 
-[macOS용 DMG 다운로드](https://github.com/PurpleRinn/ViewMei/releases/download/v0.1.1/ViewMei-0.1.1-arm64.dmg) · [Codex 플러그인 설치](#codex-플러그인) · [예제 문서](fixtures/reading.md)
+[macOS용 DMG 다운로드](https://github.com/PurpleRinn/ViewMei/releases/download/v0.1.2/ViewMei-0.1.2-arm64.dmg) · [Codex 플러그인 설치](#codex-플러그인) · [예제 문서](fixtures/reading.md)
 
 ![macOS 앱에서 reading.md를 연 실제 화면. 문서 요약과 설명 열이 넓은 데이터베이스 표, 체크리스트가 보입니다.](docs/images/reading.png)
 
-*설치한 앱에서 [읽기 테스트](fixtures/reading.md)를 기본 배율 100%로 연 화면입니다. 목차는 처음에는 접혀 있습니다.*
+*설치한 앱에서 [읽기 테스트](fixtures/reading.md)를 기본 배율 100%로 연 화면입니다. 처음에는 목차가 접혀 있습니다.*
 
 ## 지원 환경
 
@@ -22,11 +22,26 @@
 - 문서 상단의 YAML 정보는 제목 아래에 접어 두고, `[!summary]`와 `[!info]`는 제목과 본문이 구분된 안내 상자로 표시합니다.
 - Pretendard가 설치되어 있으면 우선 사용하고, 없으면 Apple SD Gothic Neo 등 시스템 글꼴을 사용합니다.
 
+## 자동 목차와 본문 너비
+
+왼쪽 위 **목차** 버튼을 누르면 Markdown 제목에서 자동으로 만든 목차가 펼쳐집니다. 제목을 클릭하면 해당 단락으로 이동하고, 스크롤하면 현재 읽는 단락이 목차에 표시됩니다.
+
+![목차를 펼친 화면. 데이터베이스 명세 아래에 회원 정보가 들여쓰기 되고, 오른쪽에는 제목과 너비가 맞는 표가 보입니다.](docs/images/reading-toc.png)
+
+Mac 앱과 Codex 패널에서 배율 옆 **↔ 기본 ▾**을 눌러 본문 너비를 바꿀 수 있습니다. 좁은 패널에서는 너비 아이콘만 표시됩니다. 글자 크기를 유지하면서 제목, 본문, 표, 코드 블록의 너비를 함께 조절합니다.
+
+| 너비 | 표시 방식 |
+| --- | --- |
+| 좁게 | 최대 600px로 긴 글의 한 줄 길이를 줄입니다. |
+| 기본 | 최대 760px로 표시합니다. |
+| 넓게 | 최대 1,040px로 표와 코드에 더 많은 공간을 줍니다. |
+| 창에 맞춤 | 좌우 8px씩만 남기고 읽기 영역을 채웁니다. |
+
 ## macOS 앱과 Quick Look
 
-**macOS 14 이상 · Apple Silicon · v0.1.1 테스트 빌드**
+**macOS 14 이상 · Apple Silicon · v0.1.2 테스트 빌드**
 
-1. [GitHub Releases](https://github.com/PurpleRinn/ViewMei/releases/tag/v0.1.1)에서 `ViewMei-0.1.1-arm64.dmg`를 내려받습니다.
+1. [GitHub Releases](https://github.com/PurpleRinn/ViewMei/releases/tag/v0.1.2)에서 `ViewMei-0.1.2-arm64.dmg`를 내려받습니다.
 2. DMG를 열고 **ViewMei.app**을 **Applications** 폴더로 끌어다 놓습니다.
 3. 응용 프로그램에서 ViewMei를 한 번 실행한 뒤 ⌘O로 `.md` 또는 `.markdown` 파일을 엽니다.
 

@@ -8,6 +8,13 @@ const finder = $('#finder'),
   output = $('output')
 const refresh = $('#reload'),
   notice = $('#notice')
+const widthPicker = $<HTMLSelectElement>('#width')
+widthPicker.onchange = () => {
+  const a = remember()
+  paper.dataset.width = widthPicker.value
+  $('.width-picker span').textContent = widthPicker.selectedOptions[0].text
+  restore(a)
+}
 let zoom = 100,
   heads: HTMLElement[] = [],
   rows: HTMLButtonElement[] = [],

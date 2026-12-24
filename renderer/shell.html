@@ -2,6 +2,17 @@
   <button id="index" aria-label="목차" title="목차 (⌘⌥S)" aria-expanded="false"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M9 4v16M5 8h1m-1 4h1"/></svg><span>목차</span></button>
   <div id="current"></div>
   <div class="scale"><button id="minus" title="축소 (⌘−)" aria-label="축소">−</button><button id="reset" title="원래 크기 (⌘0)">100%</button><button id="plus" title="확대 (⌘+)" aria-label="확대">+</button></div>
+  <label class="width-picker" title="본문 너비">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v16M21 4v16M7 12h10m-7-3-3 3 3 3m4-6 3 3-3 3"/></svg>
+    <span aria-hidden="true">기본</span>
+    <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg>
+    <select id="width" aria-label="본문 너비">
+      <option value="narrow">좁게</option>
+      <option value="standard" selected>기본</option>
+      <option value="wide">넓게</option>
+      <option value="full">창에 맞춤</option>
+    </select>
+  </label>
   <button id="reload" title="새로고침 (⌘R)" aria-label="새로고침"><svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0 0 5M20 4v6h-6"/></svg></button>
   <button id="find" title="문서에서 찾기 (⌘F)" aria-label="문서에서 찾기"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
 </header>

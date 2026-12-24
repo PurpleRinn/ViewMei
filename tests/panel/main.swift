@@ -13,7 +13,17 @@ let escaped = String(decoding: try JSONEncoder().encode(panel), as: UTF8.self).r
   of: "<", with: "\\u003C")
 web.loadHTMLString(html.replacingOccurrences(of: "__PANEL__", with: escaped), baseURL: nil)
 let steps: [(String, String, String)] = [
-  ("d.querySelector('h1')?.innerText", "첫 문서", "update()"),
+  ("d.querySelector('h1')?.innerText", "첫 문서", "d.querySelector('table').style.minWidth='900px'"),
+  (
+    """
+    (() => {
+      const main = d.querySelector('main'), box = d.querySelector('.table')
+      const heading = d.querySelector('h1').getBoundingClientRect(), table = box.getBoundingClientRect()
+      return main.scrollWidth === main.clientWidth && box.scrollWidth > box.clientWidth &&
+        heading.left === table.left && heading.right === table.right ? 'table scroll' : 'overflow'
+    })()
+    """, "table scroll", "update()"
+  ),
   (
     "d.querySelector('#notice').hidden+':'+d.querySelector('h1').innerText", "false:첫 문서",
     "d.querySelector('#later').click()"
