@@ -2,7 +2,9 @@ import AppKit
 import WebKit
 
 let app = NSApplication.shared
-let web = WKWebView(frame: NSRect(x: 0, y: 0, width: 500, height: 700))
+let config = WKWebViewConfiguration()
+config.websiteDataStore = .nonPersistent()
+let web = WKWebView(frame: NSRect(x: 0, y: 0, width: 500, height: 700), configuration: config)
 let window = NSWindow(
   contentRect: web.frame, styleMask: [.titled], backing: .buffered, defer: false)
 window.contentView = web
@@ -11,7 +13,8 @@ let html = try String(contentsOfFile: "tests/panel.html", encoding: .utf8)
 let panel = try String(contentsOfFile: CommandLine.arguments[1], encoding: .utf8)
 let escaped = String(decoding: try JSONEncoder().encode(panel), as: UTF8.self).replacingOccurrences(
   of: "<", with: "\\u003C")
-web.loadHTMLString(html.replacingOccurrences(of: "__PANEL__", with: escaped), baseURL: nil)
+web.loadHTMLString(html.replacingOccurrences(of: "__PANEL__", with: escaped),
+  baseURL: URL(string: "https://viewmei.test/"))
 let steps: [(String, String, String)] = [
   ("d.querySelector('h1')?.innerText", "첫 문서", "d.querySelector('table').style.minWidth='900px'"),
   (
@@ -22,7 +25,17 @@ let steps: [(String, String, String)] = [
       return main.scrollWidth === main.clientWidth && box.scrollWidth > box.clientWidth &&
         heading.left === table.left && heading.right === table.right ? 'table scroll' : 'overflow'
     })()
-    """, "table scroll", "update()"
+    """, "table scroll",
+    """
+    const picker = d.querySelector('#width')
+    picker.value = 'full'
+    picker.dispatchEvent(new panel.contentWindow.Event('change'))
+    d.querySelector('#plus').click()
+    """
+  ),
+  (
+    "d.querySelector('h1').getBoundingClientRect().left + ':' + d.querySelector('#reset').textContent",
+    "16:110%", "update()"
   ),
   (
     "d.querySelector('#notice').hidden+':'+d.querySelector('h1').innerText", "false:첫 문서",
@@ -32,7 +45,11 @@ let steps: [(String, String, String)] = [
     "d.querySelector('#notice').hidden+':'+d.querySelector('h1').innerText", "true:첫 문서",
     "d.querySelector('#reload').click()"
   ),
-  ("d.querySelector('h1')?.innerText", "새 문서", ""),
+  ("d.querySelector('h1')?.innerText", "새 문서", "text='# 다시 열기'; panel.srcdoc = panel.srcdoc"),
+  (
+    "d.querySelector('h1')?.innerText + ':' + d.querySelector('#width')?.value + ':' + d.querySelector('#reset')?.textContent",
+    "다시 열기:full:110%", ""
+  ),
 ]
 func step(_ i: Int) {
   if i == steps.count { exit(0) }

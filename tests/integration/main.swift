@@ -7,9 +7,12 @@ let testFile = FileManager.default.temporaryDirectory.appendingPathComponent(
   UUID().uuidString + ".md")
 let sample = try String(contentsOfFile: "fixtures/reading.md", encoding: .utf8)
 try sample.write(to: testFile, atomically: true, encoding: .utf8)
-let viewer = Viewer(file: testFile, bundle: bundle)
+let suite = "dev.viewmei.test." + UUID().uuidString
+let defaults = UserDefaults(suiteName: suite)!
+var viewer = Viewer(file: testFile, bundle: bundle, defaults: defaults)
 let started = Date()
 func finish(_ n: Int32) {
+  defaults.removePersistentDomain(forName: suite)
   try? FileManager.default.removeItem(at: testFile)
   exit(n)
 }
@@ -52,12 +55,16 @@ let widths = """
   (() => {
     const picker = document.querySelector('#width')
     let previous = 0
-    for (const key of ['narrow', 'standard', 'wide', 'full', 'standard']) {
+    for (const key of ['narrow', 'standard', 'wide', 'full']) {
       picker.value = key
       picker.dispatchEvent(new Event('change'))
       const width = document.querySelector('h2').getBoundingClientRect().width
       if (key === 'standard' && width !== 760) return 'standard width ' + width
       if (key !== 'standard' && width <= previous) return 'width ' + key + ' ' + width
+      if (key === 'full') {
+        const gap = (document.querySelector('main').clientWidth - width) / 2
+        if (gap < 23 || gap > 24) return 'full margin ' + gap
+      }
       if (document.querySelector('#reset').textContent !== '100%') return 'zoom changed'
       const alignment = \(layout)
       if (alignment !== 'aligned') return alignment
@@ -93,10 +100,31 @@ func checkReaderTools() {
       check("document.querySelector('article').lastElementChild.innerText", "변경 확인") {
         try! (sample + "\n\n## 두 번째 변경\n").write(to: testFile, atomically: false, encoding: .utf8)
         check("document.querySelector('article').lastElementChild.innerText", "두 번째 변경") {
-          finish(0)
+          reopen()
         }
       }
     }
   }
+}
+func reopen() {
+  viewer.window.close()
+  let other = URL(fileURLWithPath: "fixtures/reading.md")
+  viewer = Viewer(file: other, bundle: bundle, defaults: UserDefaults(suiteName: suite)!)
+  viewer.window.orderFront(nil)
+  check("""
+    (() => {
+      const get = s => document.querySelector(s)
+      if (!get('h1')) return ''
+      return [get('#width').value, get('.width-picker span').textContent, get('article').dataset.width,
+        get('#reset').textContent, get('nav').hidden, get('#finder').hidden].join(':')
+    })()
+    """, "full:창에 맞춤:full:110%:true:true") {
+      viewer.command("reset")
+      check("document.querySelector('#reset').textContent", "100%") {
+        guard defaults.integer(forKey: "reader.zoom") == 100,
+          defaults.string(forKey: "reader.width") == "full" else { finish(1); return }
+        finish(0)
+      }
+    }
 }
 app.run()

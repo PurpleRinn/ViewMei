@@ -3,8 +3,26 @@ import { OpenAIExtensions, OpenAIFileEntrypointInputSchema } from '@openai/mcp-e
 import { render } from '../renderer/core'
 import { reader } from '../renderer/reader'
 
-const app = new App({ name: 'ViewMei', version: '0.1.2' }, {}, { autoResize: false })
+const app = new App({ name: 'ViewMei', version: '0.1.3' }, {}, { autoResize: false })
 const ext = new OpenAIExtensions(app)
+function restorePreferences() {
+  try {
+    reader.restorePreferences({
+      width: localStorage.getItem('viewmei.width') ?? undefined,
+      zoom: Number(localStorage.getItem('viewmei.zoom')),
+    })
+  } catch {
+    // A sandboxed host may only allow in-memory settings.
+  }
+}
+reader.onPreferenceChange((change) => {
+  try {
+    for (const [key, value] of Object.entries(change))
+      localStorage.setItem('viewmei.' + key, String(value))
+  } catch {
+    // Keep the current panel usable even when storage is disabled.
+  }
+})
 let uri = '',
   generation = 0,
   updates = 0
@@ -53,6 +71,7 @@ app.ontoolinput = ({ arguments: args }) => {
   void unsubscribe()
   uri = file.resourceUri
   document.title = file.name
+  restorePreferences()
   reader.display('<p>문서를 여는 중…</p>', true)
   const api = ext.resources
   const target = uri

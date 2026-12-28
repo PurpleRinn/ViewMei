@@ -28,8 +28,12 @@ final class MessageProxy: NSObject, WKScriptMessageHandler {
   func userContentController(
     _ userContentController: WKUserContentController, didReceive message: WKScriptMessage
   ) {
-    guard message.frameInfo.isMainFrame, let msg = message.body as? String else { return }
-    target?.receive(msg)
+    guard message.frameInfo.isMainFrame else { return }
+    if let msg = message.body as? String {
+      target?.receive(msg)
+    } else if let change = message.body as? [String: Any] {
+      target?.savePreference(change)
+    }
   }
 }
 final class Viewer: NSObject, NSWindowDelegate, WKNavigationDelegate {
@@ -40,6 +44,7 @@ final class Viewer: NSObject, NSWindowDelegate, WKNavigationDelegate {
   let file: URL
   private let queue = DispatchQueue(label: "viewmei.render", qos: .userInitiated)
   private let renderer: Renderer
+  private let defaults: UserDefaults
   private var watcher: Watcher?
   private var generation = 0
   private var ready = false
@@ -48,8 +53,9 @@ final class Viewer: NSObject, NSWindowDelegate, WKNavigationDelegate {
   private var lastHTML: String?
   private var scoped = false
   var didClose: (() -> Void)?
-  init(file: URL, bundle: Bundle = .main) {
+  init(file: URL, bundle: Bundle = .main, defaults: UserDefaults = .standard) {
     self.file = file
+    self.defaults = defaults
     renderer = Renderer(bundle: bundle)
     let config = WKWebViewConfiguration()
     config.websiteDataStore = .nonPersistent()
@@ -119,9 +125,24 @@ final class Viewer: NSObject, NSWindowDelegate, WKNavigationDelegate {
         completionHandler: nil)
     }
   }
+  func savePreference(_ change: [String: Any]) {
+    if let width = change["width"] as? String,
+      ["narrow", "standard", "wide", "full"].contains(width)
+    {
+      defaults.set(width, forKey: "reader.width")
+    }
+    if let zoom = change["zoom"] as? Int, (80...200).contains(zoom), zoom % 10 == 0 {
+      defaults.set(zoom, forKey: "reader.zoom")
+    }
+  }
   func receive(_ cmd: String) {
     switch cmd {
     case "ready":
+      web.callAsyncJavaScript(
+        "window.reader.restorePreferences({width, zoom})",
+        arguments: ["width": defaults.string(forKey: "reader.width") ?? "standard",
+                    "zoom": defaults.integer(forKey: "reader.zoom")],
+        in: nil, in: .page, completionHandler: nil)
       ready = true
       flush()
     case "reload":

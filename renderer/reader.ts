@@ -9,11 +9,17 @@ const finder = $('#finder'),
 const refresh = $('#reload'),
   notice = $('#notice')
 const widthPicker = $<HTMLSelectElement>('#width')
-widthPicker.onchange = () => {
+type Preferences = { width: string; zoom: number }
+let savePreference = (_change: Partial<Preferences>) => {}
+function applyWidth() {
   const a = remember()
   paper.dataset.width = widthPicker.value
   $('.width-picker span').textContent = widthPicker.selectedOptions[0].text
   restore(a)
+}
+widthPicker.onchange = () => {
+  applyWidth()
+  savePreference({ width: widthPicker.value })
 }
 let zoom = 100,
   heads: HTMLElement[] = [],
@@ -105,7 +111,7 @@ function outline(open: boolean) {
   sidebar.setAttribute('aria-expanded', String(open))
   restore(a)
 }
-function scale(z: number) {
+function scale(z: number, save = true) {
   const a = remember()
   zoom = Math.min(200, Math.max(80, z))
   paper.style.setProperty('--size', (16 * zoom) / 100 + 'px')
@@ -113,6 +119,15 @@ function scale(z: number) {
   $<HTMLButtonElement>('#minus').disabled = zoom === 80
   $<HTMLButtonElement>('#plus').disabled = zoom === 200
   restore(a)
+  if (save) savePreference({ zoom })
+}
+function restorePreferences({ width, zoom }: Partial<Preferences>) {
+  if (width && Array.from(widthPicker.options).some((option) => option.value === width)) {
+    widthPicker.value = width
+    applyWidth()
+  }
+  if (typeof zoom === 'number' && zoom >= 80 && zoom <= 200 && zoom % 10 === 0)
+    scale(zoom, false)
 }
 function move(step: number) {
   if (timer) {
@@ -194,7 +209,6 @@ function display(html: string, reset = false) {
     a.start = true
     find(false)
     outline(false)
-    scale(100)
   }
   const expanded = $<HTMLDetailsElement>('article details')?.open
   paper.innerHTML = html
@@ -281,6 +295,10 @@ document.addEventListener('keydown', (e) => {
 export const reader = {
   display,
   message,
+  restorePreferences,
+  onPreferenceChange: (fn: typeof savePreference) => {
+    savePreference = fn
+  },
   action: (key: string) => actions[key]?.(),
   onReload: (fn: () => void) => {
     reload = fn

@@ -4,7 +4,7 @@ ViewMei는 한글과 표가 많은 Markdown 문서를 위한 읽기 전용 뷰�
 
 | [Mac 앱 + Quick Look](#macos-앱과-quick-look) | [Codex · macOS](#macos-터미널) | [Codex · Windows](#windows-powershell) |
 | :---: | :---: | :---: |
-| [Apple Silicon용 DMG 다운로드](https://github.com/PurpleRinn/ViewMei/releases/download/v0.1.2/ViewMei-0.1.2-arm64.dmg) | 터미널에서 설치 | PowerShell에서 설치 · 실험적 지원 |
+| [Apple Silicon용 DMG 다운로드](https://github.com/PurpleRinn/ViewMei/releases/download/v0.1.3/ViewMei-0.1.3-arm64.dmg) | 터미널에서 설치 | PowerShell에서 설치 · 실험적 지원 |
 
 ![macOS 앱에서 reading.md를 연 실제 화면. 문서 요약과 설명 열이 넓은 데이터베이스 표, 체크리스트가 보입니다.](docs/images/reading.png)
 
@@ -35,13 +35,15 @@ Mac 앱과 Codex 패널에서 배율 옆 **↔ 기본 ▾**을 눌러 본문 너
 | 좁게 | 최대 600px로 긴 글의 한 줄 길이를 줄입니다. |
 | 기본 | 최대 760px로 표시합니다. |
 | 넓게 | 최대 1,040px로 표와 코드에 더 많은 공간을 줍니다. |
-| 창에 맞춤 | 좌우 8px씩만 남기고 읽기 영역을 채웁니다. |
+| 창에 맞춤 | 창 크기에 따라 좌우에 각각 16~24px의 여백을 두고 읽기 영역을 채웁니다. |
+
+Mac 앱과 Codex 패널은 마지막으로 선택한 **본문 너비와 배율**을 각각 기억합니다. 다음에 다른 문서를 열어도 같은 설정이 적용됩니다. 목차와 검색창은 새 문서에서 닫힌 상태로 시작합니다. Codex가 로컬 저장소 사용을 제한하는 경우 설정은 현재 패널에서만 유지됩니다.
 
 ## macOS 앱과 Quick Look
 
-**macOS 14 이상 · Apple Silicon · v0.1.2 사전 릴리즈**
+**macOS 14 이상 · Apple Silicon · v0.1.3 사전 릴리즈**
 
-1. [GitHub Releases](https://github.com/PurpleRinn/ViewMei/releases/tag/v0.1.2)에서 `ViewMei-0.1.2-arm64.dmg`를 내려받습니다.
+1. [GitHub Releases](https://github.com/PurpleRinn/ViewMei/releases/tag/v0.1.3)에서 `ViewMei-0.1.3-arm64.dmg`를 내려받습니다.
 2. DMG를 열고 **ViewMei.app**을 **Applications** 폴더로 끌어다 놓습니다.
 3. 응용 프로그램에서 ViewMei를 한 번 실행한 뒤 ⌘O로 `.md` 또는 `.markdown` 파일을 엽니다.
 
