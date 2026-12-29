@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import vm from 'node:vm'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
@@ -43,12 +44,26 @@ test('large DB fixture', () => {
   assert.equal(r.headings.length, 1000)
   assert.equal(r.html.match(/<tr>/g).length, 10001)
 })
+const marketplace = resolve('build/codex-plugin')
+const plugin = process.env.VIEWMEI_PLUGIN || resolve(marketplace, 'plugins/viewmei')
+test('marketplace and portable runtime', () => {
+  const load = (path) => JSON.parse(readFileSync(path, 'utf8'))
+  const catalog = load(marketplace + '/.agents/plugins/marketplace.json')
+  assert.equal(catalog.name, 'viewmei')
+  assert.deepEqual(catalog.plugins[0].source, { source: 'local', path: './plugins/viewmei' })
+  const manifest = load(plugin + '/.codex-plugin/plugin.json')
+  assert.equal(manifest.name, catalog.plugins[0].name)
+  assert.equal(manifest.version, load('codex/plugin.json').version)
+  assert.equal(manifest.mcpServers, './.mcp.json')
+  const licenses = readFileSync(plugin + '/ThirdPartyNotices.txt', 'utf8')
+  assert.match(licenses, /@openai\/mcp-extensions /)
+  assert.match(licenses, /@modelcontextprotocol\/sdk /)
+})
 test('MCP stdio file entrypoint and packaged UI', async () => {
   const client = new Client({ name: 'viewmei-test', version: '1' })
-  const transport = new StdioClientTransport({
-    command: process.execPath,
-    args: [process.env.VIEWMEI_SERVER || 'build/marketplace/plugins/viewmei/server.cjs'],
-  })
+  const { command, args, cwd } = JSON.parse(readFileSync(plugin + '/.mcp.json', 'utf8')).mcpServers.viewmei
+  assert.deepEqual({ command, args, cwd }, { command: 'node', args: ['./server.cjs'], cwd: '.' })
+  const transport = new StdioClientTransport({ command, args, cwd: resolve(plugin, cwd) })
   try {
     await client.connect(transport)
     const {

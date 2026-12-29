@@ -15,5 +15,3 @@ mkdir -p "$HOME/Applications"
 ditto build/ViewMei.app "$dest"
 codesign --verify --deep --strict "$dest"
 pluginkit -a "$dest/Contents/PlugIns/ViewMeiPreview.appex"
-codex plugin marketplace add "$PWD/build/marketplace" --json
-codex plugin add viewmei@viewmei-local --json

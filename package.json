@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "bundle": "node scripts/bundle.mjs",
+    "package:plugin": "npm run bundle && bash scripts/package-plugin.sh",
     "build": "npm run bundle && bash scripts/build.sh",
     "dmg": "npm run build && bash scripts/dmg.sh",
     "test": "tsc && npm run bundle && node --test tests/*.test.mjs",
-    "test:mac": "bash scripts/integration.sh && swiftc -module-cache-path build/swift-cache tests/panel/main.swift -o build/panel-test && build/panel-test build/marketplace/plugins/viewmei/panel.html"
+    "test:mac": "bash scripts/integration.sh && swiftc -module-cache-path build/swift-cache tests/panel/main.swift -o build/panel-test && build/panel-test build/codex-plugin/plugins/viewmei/panel.html"
   },
   "dependencies": {
     "@modelcontextprotocol/ext-apps": "1.7.5",

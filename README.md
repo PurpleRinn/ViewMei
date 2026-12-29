@@ -2,9 +2,9 @@
 
 ViewMei는 한글과 표가 많은 Markdown 문서를 위한 읽기 전용 뷰어입니다. Mac에서 파일을 열거나 Finder에서 스페이스바로 미리 볼 수 있습니다. Codex에서는 대화 옆에서 에이전트가 작성한 문서를 읽을 수 있습니다.
 
-| [Mac 앱 + Quick Look](#macos-앱과-quick-look) | [Codex · macOS](#macos-터미널) | [Codex · Windows](#windows-powershell) |
+| [Mac 앱 + Quick Look](#macos-앱과-quick-look) | [Codex 플러그인](#codex-플러그인) | [수동 설치](#zip으로-수동-설치) |
 | :---: | :---: | :---: |
-| [Apple Silicon용 DMG 다운로드](https://github.com/PurpleRinn/ViewMei/releases/download/v0.1.3/ViewMei-0.1.3-arm64.dmg) | 터미널에서 설치 | PowerShell에서 설치 · 실험적 지원 |
+| [Apple Silicon용 DMG 다운로드](https://github.com/PurpleRinn/ViewMei/releases/download/v0.1.3/ViewMei-0.1.3-arm64.dmg) | [GitHub에서 설치](#github에서-설치) · [업데이트](#플러그인-업데이트) | [플러그인 ZIP 다운로드](https://github.com/PurpleRinn/ViewMei/releases/download/v0.1.3/ViewMei-Codex-0.1.3.zip) |
 
 ![macOS 앱에서 reading.md를 연 실제 화면. 문서 요약과 설명 열이 넓은 데이터베이스 표, 체크리스트가 보입니다.](docs/images/reading.png)
 
@@ -53,36 +53,52 @@ Quick Look 확장은 앱에 포함되어 있습니다. 앱을 종료한 상태�
 
 ## Codex 플러그인
 
-Codex 오른쪽 패널에서 문서를 읽으려면 플러그인만 설치하면 됩니다. 두 운영체제 모두 파일 뷰어를 지원하는 Codex 데스크톱 앱, Codex CLI, Git, Node.js 24와 npm이 필요합니다.
+Codex 대화 옆에서 Markdown 문서를 읽으려면 플러그인만 설치하세요. Mac 앱과 독립적으로 작동합니다. [배포 브랜치](https://github.com/PurpleRinn/ViewMei/tree/codex-plugin)에 빌드된 파일이 있어 사용자가 소스를 내려받아 빌드하거나 npm 패키지를 설치할 필요가 없습니다.
 
-플러그인을 사용할 컴퓨터에서 [macOS 터미널](#macos-터미널) 또는 [Windows PowerShell](#windows-powershell) 명령을 실행하세요. 이미 소스를 받았다면 저장소 폴더에서 앞의 두 줄을 건너뛰세요.
+**준비물**은 파일 뷰어를 지원하는 Codex 데스크톱 앱, Codex CLI, Node.js 24입니다. GitHub에서 설치할 때는 Git도 필요합니다. 터미널에서 `codex --version`, `node --version`, `git --version`으로 확인하세요. Codex가 `node`를 실행할 수 있도록 PATH에 등록되어 있어야 합니다.
 
-### macOS 터미널
+### GitHub에서 설치
+
+macOS 터미널과 Windows PowerShell에서 같은 명령을 사용합니다. Windows에서는 아직 실제 패널 동작을 검증하지 않았습니다.
 
 ```sh
-git clone https://github.com/PurpleRinn/ViewMei.git
-cd ViewMei
-npm ci --ignore-scripts --no-audit --no-fund
-npm run bundle
-codex plugin marketplace add "$PWD/build/marketplace"
-codex plugin add viewmei@viewmei-local
+codex plugin marketplace add PurpleRinn/ViewMei --ref codex-plugin
+codex plugin add viewmei@viewmei
 ```
 
-[설치 후 Codex에서 열기](#대화-옆에서-열고-기본-뷰어로-지정하기)
+처음 설치하면 [Codex에서 파일 열기](#대화-옆에서-열고-기본-뷰어로-지정하기)로 이동하세요.
 
-### Windows PowerShell
+**기존 소스 빌드 사용자**는 위 명령이 성공한 뒤 아래 두 줄을 한 번만 실행해 이전 `viewmei-local` 등록을 정리하세요. 기존에 기본 뷰어로 지정했다면 첫 문서에서 ViewMei를 다시 선택해야 할 수 있습니다.
 
-> Windows용 Codex 플러그인은 실험적 지원 단계입니다. 실제 Windows 환경에서 설치와 패널 동작은 확인되지 않았습니다.
-
-```powershell
-git clone https://github.com/PurpleRinn/ViewMei.git
-Set-Location ViewMei
-npm.cmd ci --ignore-scripts --no-audit --no-fund
-npm.cmd run bundle
-$marketplace = (Resolve-Path -LiteralPath '.\build\marketplace').Path
-codex plugin marketplace add "$marketplace"
-codex plugin add viewmei@viewmei-local
+```sh
+codex plugin remove viewmei@viewmei-local
+codex plugin marketplace remove viewmei-local
 ```
+
+### 플러그인 업데이트
+
+GitHub 방식으로 설치했다면 아래 명령으로 배포 브랜치의 최신 내용을 가져와 플러그인에 적용합니다. Mac 앱의 DMG는 별도로 업데이트합니다.
+
+```sh
+codex plugin marketplace upgrade viewmei
+codex plugin add viewmei@viewmei
+```
+
+열려 있던 문서 탭을 닫고 다시 여세요. 이전 버전이 계속 보이면 Codex를 완전히 종료하고 다시 실행하세요.
+
+### ZIP으로 수동 설치
+
+Git을 사용하기 어려울 때는 [ViewMei-Codex-0.1.3.zip](https://github.com/PurpleRinn/ViewMei/releases/download/v0.1.3/ViewMei-Codex-0.1.3.zip)을 내려받습니다. GitHub 설치와 ZIP 설치 중 하나만 사용하세요.
+
+1. ZIP을 유지할 폴더에 풉니다. 숨김 폴더인 `.agents`와 `plugins`가 함께 있는 최상위 폴더에서 터미널이나 PowerShell을 엽니다.
+2. 아래 명령으로 해당 폴더를 로컬 마켓플레이스로 등록하고 설치합니다.
+
+```sh
+codex plugin marketplace add .
+codex plugin add viewmei@viewmei
+```
+
+설치 후에도 압축을 푼 폴더를 유지하세요. 업데이트할 때는 [릴리즈](https://github.com/PurpleRinn/ViewMei/releases)에서 새 플러그인 ZIP을 받아 같은 경로의 내용을 교체한 뒤 `codex plugin add viewmei@viewmei`를 실행하세요.
 
 ### 대화 옆에서 열고 기본 뷰어로 지정하기
 
@@ -91,8 +107,6 @@ codex plugin add viewmei@viewmei-local
 3. `.md` 파일 열기 권한을 물으면 **항상 허용**을 선택합니다. 운영체제의 기본 앱 설정은 바뀌지 않습니다.
 
 목록에 ViewMei가 없다면 Codex를 완전히 종료하고 다시 실행한 뒤 문서 링크를 다시 여세요. 메뉴 이름과 기본 선택 유지 여부는 Codex 버전에 따라 달라질 수 있습니다.
-
-로컬 마켓플레이스가 `build/marketplace` 폴더를 참조하므로 설치 후에도 보관하세요. 저장소를 옮기면 새 위치에서 플러그인을 다시 빌드하고 등록하세요.
 
 ### 에이전트가 파일을 수정했을 때
 
