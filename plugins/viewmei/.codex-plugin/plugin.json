@@ -1,0 +1,13 @@
+{
+  "name":"viewmei",
+  "version":"0.1.3",
+  "description":"한글 문서와 표를 읽기 편하게 표시하는 Markdown 뷰어",
+  "mcpServers":"./.mcp.json",
+  "interface":{
+    "displayName":"ViewMei",
+    "shortDescription":"대화 옆에서 Markdown 문서 읽기",
+    "category":"Productivity",
+    "capabilities":["Read","Interactive"],
+    "brandColor":"#18569f"
+  }
+}

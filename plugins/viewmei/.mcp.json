@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "viewmei": {
+      "command": "node",
+      "args": [
+        "./server.cjs"
+      ],
+      "cwd": "."
+    }
+  }
+}
