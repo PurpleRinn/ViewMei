@@ -3,6 +3,13 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct StartView: View {
+  @Environment(\.colorScheme) private var colorScheme
+  private static let lightLogo = wordmark("wordmark-light")
+  private static let darkLogo = wordmark("wordmark-dark")
+
+  private static func wordmark(_ name: String) -> NSImage? {
+    Bundle.main.url(forResource: name, withExtension: "png").flatMap { NSImage(contentsOf: $0) }
+  }
   let choose: () -> Void
   let open: ([URL]) -> Void
   @State var settings: Bool
@@ -170,12 +177,16 @@ struct StartView: View {
 
   private var sidebar: some View {
     VStack(alignment: .leading, spacing: 0) {
-      HStack(spacing: 8) {
-        Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 42, height: 42)
-          .accessibilityHidden(true)
-        Text("ViewMei").font(.system(size: 23, weight: .bold, design: .rounded)).tracking(-0.7)
+      Group {
+        if let logo = colorScheme == .dark ? Self.darkLogo : Self.lightLogo {
+          Image(nsImage: logo).resizable().interpolation(.high).scaledToFit()
+            .accessibilityLabel("ViewMei")
+        } else {
+          Text("ViewMei").font(.system(size: 24, weight: .bold))
+        }
       }
-      .padding(.leading, 3).padding(.top, 50).padding(.bottom, 28)
+      .frame(width: 154, height: 42)
+      .padding(.leading, 7).padding(.top, 50).padding(.bottom, 28)
       Button(action: choose) {
         HStack(spacing: 9) {
           Image(systemName: "folder").frame(width: 18)
@@ -222,6 +233,14 @@ private struct RecentRow: View {
   let action: () -> Void
   @State private var hovering = false
 
+  private var folder: String {
+    // In a sandbox NSString may only abbreviate paths inside the app container.
+    let path = url.deletingLastPathComponent().path
+    let home = "/Users/" + NSUserName()
+    if path == home || path.hasPrefix(home + "/") { return "~" + path.dropFirst(home.count) }
+    return (path as NSString).abbreviatingWithTildeInPath
+  }
+
   var body: some View {
     Button(action: action) {
       HStack(spacing: 13) {
@@ -231,7 +250,7 @@ private struct RecentRow: View {
           .accessibilityHidden(true)
         VStack(alignment: .leading, spacing: 4) {
           Text(url.lastPathComponent).font(.system(size: 14, weight: .medium))
-          Text((url.deletingLastPathComponent().path as NSString).abbreviatingWithTildeInPath)
+          Text(folder)
             .font(.system(size: 12)).foregroundStyle(.secondary)
         }
         .lineLimit(1).truncationMode(.middle)

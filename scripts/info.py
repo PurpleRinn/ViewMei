@@ -1,14 +1,16 @@
+import json
 import plistlib
 from pathlib import Path
 app = Path('build/ViewMei.app/Contents')
 identity='dev.viewmei.reader'
 markdown='net.daringfireball.markdown'
+version=json.loads(Path('package.json').read_text())['version']
 def save(to, data):
     to.write_bytes(plistlib.dumps(data))
 def common(name,kind,suffix=''):
     return dict(CFBundleName=name,CFBundleExecutable=name,CFBundleDisplayName=name,
         CFBundleIdentifier=identity+suffix,CFBundleInfoDictionaryVersion='6.0',CFBundlePackageType=kind,
-        CFBundleVersion='6',CFBundleShortVersionString='0.1.3',LSMinimumSystemVersion='14.0',
+        CFBundleVersion='7',CFBundleShortVersionString=version,LSMinimumSystemVersion='14.0',
         CFBundleDevelopmentRegion='ko',CFBundleLocalizations=['ko','en'])
 save(app/'Info.plist',dict(**common('ViewMei','APPL'),NSPrincipalClass='NSApplication',
     CFBundleIconFile='ViewMei.icns', NSHighResolutionCapable=True, NSAppTransportSecurity={'NSAllowsArbitraryLoads':False},

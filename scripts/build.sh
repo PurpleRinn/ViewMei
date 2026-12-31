@@ -11,7 +11,8 @@ xcrun swiftc "${flags[@]}" -module-name ViewMei macOS/*.swift -o "$app/Contents/
 xcrun swiftc "${flags[@]}" -module-name ViewMeiPreview -application-extension -parse-as-library -Xlinker -e -Xlinker _NSExtensionMain -framework Foundation -framework AppKit macOS/Render.swift QuickLook/PreviewProvider.swift -o "$ext/Contents/MacOS/ViewMeiPreview"
 cp build/core.js build/reader.html build/ThirdPartyNotices.txt "$app/Contents/Resources/"
 cp build/core.js renderer/document.css build/ThirdPartyNotices.txt "$ext/Contents/Resources/"
-if [[ ! -f build/ViewMei.icns || scripts/Icon.swift -nt build/ViewMei.icns ]]; then
+if [[ ! -f build/ViewMei.icns || ! -f build/wordmark-light.png || ! -f build/wordmark-dark.png ||
+      scripts/Icon.swift -nt build/ViewMei.icns || assets/ViewMei.svg -nt build/ViewMei.icns ]]; then
   xcrun swift -module-cache-path build/swift-cache scripts/Icon.swift
   for size in 16 32 128 256 512; do
     sips -z "$size" "$size" build/icon.png --out "build/ViewMei.iconset/icon_${size}x${size}.png" >/dev/null
@@ -19,7 +20,7 @@ if [[ ! -f build/ViewMei.icns || scripts/Icon.swift -nt build/ViewMei.icns ]]; t
   done
   iconutil -c icns build/ViewMei.iconset
 fi
-cp build/ViewMei.icns "$app/Contents/Resources/"
+cp build/ViewMei.icns build/wordmark-{light,dark}.png "$app/Contents/Resources/"
 for bundle in "$ext" "$app"; do
   profile=reader
   if [[ "$bundle" = "$app" ]]; then profile=app; fi

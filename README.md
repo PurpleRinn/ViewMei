@@ -1,10 +1,15 @@
-# <img src="docs/images/viewmei.png" width="44" alt="" align="absmiddle"> ViewMei - markdown viewer for mac
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/wordmark-dark.png">
+  <img src="docs/images/wordmark-light.png" width="260" alt="ViewMei">
+</picture>
+
+# ViewMei - markdown viewer for mac
 
 ViewMei는 한글과 표가 많은 Markdown 문서를 위한 읽기 전용 뷰어입니다. Mac에서 파일을 열거나 Finder에서 스페이스바로 미리 볼 수 있습니다. Codex에서는 대화 옆에서 에이전트가 작성한 문서를 읽을 수 있습니다.
 
 | [Mac 앱 + Quick Look](#macos-앱과-quick-look) | [Codex 플러그인](#codex-플러그인) | [수동 설치](#zip으로-수동-설치) |
 | :---: | :---: | :---: |
-| [Apple Silicon용 DMG 다운로드](https://github.com/PurpleRinn/ViewMei/releases/download/v0.1.3/ViewMei-0.1.3-arm64.dmg) | [GitHub에서 설치](#github에서-설치) · [업데이트](#플러그인-업데이트) | [플러그인 ZIP 다운로드](https://github.com/PurpleRinn/ViewMei/releases/download/v0.1.3/ViewMei-Codex-0.1.3.zip) |
+| [Apple Silicon용 DMG 다운로드](https://github.com/PurpleRinn/ViewMei/releases/download/v0.1.4/ViewMei-0.1.4-arm64.dmg) | [GitHub에서 설치](#github에서-설치) · [업데이트](#플러그인-업데이트) | [플러그인 ZIP 다운로드](https://github.com/PurpleRinn/ViewMei/releases/download/v0.1.4/ViewMei-Codex-0.1.3.zip) |
 
 ![macOS 앱에서 reading.md를 연 실제 화면. 문서 요약과 설명 열이 넓은 데이터베이스 표, 체크리스트가 보입니다.](docs/images/reading.png)
 
@@ -41,19 +46,17 @@ Mac 앱과 Codex 패널은 마지막으로 선택한 **본문 너비와 배율**
 
 ## macOS 앱과 Quick Look
 
-**macOS 14 이상 · Apple Silicon · v0.1.3 사전 릴리즈**
+**macOS 14 이상 · Apple Silicon · v0.1.4 사전 릴리즈**
 
-1. [GitHub Releases](https://github.com/PurpleRinn/ViewMei/releases/tag/v0.1.3)에서 `ViewMei-0.1.3-arm64.dmg`를 내려받습니다.
+1. [GitHub Releases](https://github.com/PurpleRinn/ViewMei/releases/tag/v0.1.4)에서 `ViewMei-0.1.4-arm64.dmg`를 내려받습니다.
 2. DMG를 열고 **ViewMei.app**을 **Applications** 폴더로 끌어다 놓습니다.
-3. 응용 프로그램에서 ViewMei를 한 번 실행한 뒤 ⌘O로 `.md` 또는 `.markdown` 파일을 엽니다.
+3. 응용 프로그램에서 ViewMei를 실행하고 기본 앱 여부를 선택한 뒤 ⌘O로 `.md` 또는 `.markdown` 파일을 엽니다.
 
 > 이 버전은 Apple Developer ID 서명과 공증을 거치지 않아 macOS가 실행을 차단할 수 있습니다. [소스에서 직접 빌드](#소스에서-mac-앱-빌드)할 수도 있습니다.
 
 Quick Look 확장은 앱에 포함되어 있습니다. 앱을 종료한 상태에서도 Finder에서 파일을 선택하고 스페이스바를 누르면 본문을 볼 수 있습니다. 다른 화면이 나온다면 시스템 설정에서 **Quick Look**을 검색해 확장의 활성화 상태를 확인하세요. 목차와 검색은 앱이나 Codex에서 사용합니다.
 
 ### 시작 화면과 기본 앱 설정
-
-> 시작 화면과 설정은 [현재 소스에서 빌드한 앱](#소스에서-mac-앱-빌드)에 포함되어 있습니다. v0.1.3 DMG에서는 앱을 실행하면 파일 선택 창이 열립니다.
 
 ![ViewMei 시작 화면. 왼쪽에 파일 열기와 설정이 있고, 오른쪽에 최근 문서 목록과 파일을 끌어놓는 영역이 있습니다.](docs/images/start.png)
 
@@ -71,7 +74,9 @@ Codex 대화 옆에서 Markdown 문서를 읽으려면 플러그인만 설치하
 
 ### GitHub에서 설치
 
-Mac 앱에 시작 화면이 있다면 **설정 → Codex 플러그인 → 설치 명령 복사**를 누르세요. 아래 두 줄이 함께 복사됩니다. 터미널에 붙여넣고 실행하면 설치됩니다.
+Mac 앱에서 **설정 → Codex 플러그인 → 설치 명령 복사**를 누르세요. 아래 두 줄이 함께 복사됩니다. 터미널에 붙여넣고 실행하면 설치됩니다.
+
+![ViewMei 설정에서 Markdown 기본 앱, Codex 플러그인 설치 명령과 복사 버튼, 문서 보기 옵션을 확인할 수 있습니다.](docs/images/settings.png)
 
 macOS 터미널과 Windows PowerShell에서 같은 명령을 사용합니다. Windows에서는 아직 실제 패널 동작을 검증하지 않았습니다.
 
@@ -102,7 +107,7 @@ codex plugin add viewmei@viewmei
 
 ### ZIP으로 수동 설치
 
-Git을 사용하기 어려울 때는 [ViewMei-Codex-0.1.3.zip](https://github.com/PurpleRinn/ViewMei/releases/download/v0.1.3/ViewMei-Codex-0.1.3.zip)을 내려받습니다. GitHub 설치와 ZIP 설치 중 하나만 사용하세요.
+Git을 사용하기 어려울 때는 [ViewMei-Codex-0.1.3.zip](https://github.com/PurpleRinn/ViewMei/releases/download/v0.1.4/ViewMei-Codex-0.1.3.zip)을 내려받습니다. GitHub 설치와 ZIP 설치 중 하나만 사용하세요.
 
 1. ZIP을 유지할 폴더에 풉니다. 숨김 폴더인 `.agents`와 `plugins`가 함께 있는 최상위 폴더에서 터미널이나 PowerShell을 엽니다.
 2. 아래 명령으로 해당 폴더를 로컬 마켓플레이스로 등록하고 설치합니다.
@@ -130,6 +135,9 @@ Codex가 변경 이벤트를 보내면 패널에 **파일이 변경되었습니�
 
 | 동작 | Mac 단축키 |
 | --- | --- |
+| 시작 화면 열기 | ⌘N |
+| 파일 열기 | ⌘O |
+| 설정 열기 | ⌘, |
 | 목차 열기 또는 닫기 | ⌘⌥S |
 | 문서에서 찾기 | ⌘F |
 | 다음 / 이전 검색 결과 | ⌘G / ⇧⌘G 또는 Enter / ⇧Enter |
