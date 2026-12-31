@@ -53,7 +53,17 @@ let steps: [(String, String, String)] = [
   ),
   (
     "d.querySelector('h1').getBoundingClientRect().left + ':' + d.querySelector('#reset').textContent",
-    "16:110%", "update()"
+    "32:110%", "panel.width = '800'"
+  ),
+  (
+    """
+    (() => {
+      const main = d.querySelector('main'), heading = d.querySelector('h1').getBoundingClientRect()
+      const gap = main.clientWidth * 0.048
+      return Math.abs(heading.left - gap) < 0.5 && Math.abs(main.clientWidth - heading.right - gap) < 0.5
+        ? '4.8% margins' : 'unexpected margins'
+    })()
+    """, "4.8% margins", "panel.width = '400'; update()"
   ),
   (
     "d.querySelector('#notice').hidden+':'+d.querySelector('h1').innerText", "false:첫 문서",

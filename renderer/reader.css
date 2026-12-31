@@ -100,7 +100,7 @@ article[data-width='wide'] {
 }
 article[data-width='full'] {
   max-width: none;
-  padding-inline: clamp(16px, 2.4%, 24px);
+  padding-inline: clamp(32px, 4.8%, 48px);
 }
 #current {
   min-width: 0;

@@ -63,7 +63,7 @@ let widths = """
       if (key !== 'standard' && width <= previous) return 'width ' + key + ' ' + width
       if (key === 'full') {
         const gap = (document.querySelector('main').clientWidth - width) / 2
-        if (gap < 23 || gap > 24) return 'full margin ' + gap
+        if (Math.abs(gap - 48) > 0.5) return 'full margin ' + gap
       }
       if (document.querySelector('#reset').textContent !== '100%') return 'zoom changed'
       const alignment = \(layout)
@@ -73,7 +73,7 @@ let widths = """
     return 'four widths'
   })()
   """
-viewer.window.setContentSize(NSSize(width: 1000, height: 720))
+viewer.window.setContentSize(NSSize(width: 1200, height: 720))
 viewer.window.orderFront(nil)
 check("document.querySelector('h1')?.textContent", "ViewMei 읽기 테스트") {
   print("first DOM", Date().timeIntervalSince(started))
