@@ -46,6 +46,16 @@ test('large DB fixture', () => {
 })
 const marketplace = resolve('build/codex-plugin')
 const plugin = process.env.VIEWMEI_PLUGIN || resolve(marketplace, 'plugins/viewmei')
+const icon = readFileSync('docs/images/viewmei.png')
+const iconURL = 'data:image/png;base64,' + icon.toString('base64')
+test('Codex list and composer icons are bundled for both themes', () => {
+  const manifest = JSON.parse(readFileSync(plugin + '/.codex-plugin/plugin.json', 'utf8'))
+  for (const key of ['logo', 'logoDark', 'composerIcon', 'composerIconDark']) {
+    const path = manifest.interface[key]
+    assert.equal(path, './assets/viewmei.png')
+    assert.deepEqual(readFileSync(resolve(plugin, path)), icon)
+  }
+})
 test('Mac settings and README offer the same Codex install commands', () => {
   const readme = readFileSync('README.md', 'utf8')
   const settings = readFileSync('macOS/StartView.swift', 'utf8')
@@ -75,6 +85,9 @@ test('MCP stdio file entrypoint and packaged UI', async () => {
   const transport = new StdioClientTransport({ command, args, cwd: resolve(plugin, cwd) })
   try {
     await client.connect(transport)
+    assert.equal(client.getServerVersion().icons[0].src, iconURL)
+    const { resources } = await client.listResources()
+    assert.equal(resources[0].icons[0].src, iconURL)
     const {
       tools: [tool],
     } = await client.listTools()
@@ -87,6 +100,7 @@ test('MCP stdio file entrypoint and packaged UI', async () => {
     } = await client.readResource({ uri: tool._meta.ui.resourceUri })
     assert.match(panel.mimeType, /profile=mcp-app/)
     assert.match(panel.text, /문서에서 찾기/)
+    assert.ok(panel.text.includes(iconURL))
     const result = await client.callTool({
       name: tool.name,
       arguments: { file: { name: 'sample.md', resourceUri: 'codex-resource://test/1' } },

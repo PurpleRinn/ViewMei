@@ -211,6 +211,11 @@ mark.active {
     max-width: 88%;
   }
 }
+@media (max-width: 340px) {
+  header .viewmei-icon {
+    display: none;
+  }
+}
 @media (max-width: 510px) {
   #index span,
   .width-picker span {

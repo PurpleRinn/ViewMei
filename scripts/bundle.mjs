@@ -7,7 +7,7 @@ import {
   copyFileSync as copy,
 } from 'node:fs'
 const dir = 'build/codex-plugin/plugins/viewmei'
-for (const path of [dir + '/.codex-plugin', 'build/codex-plugin/.agents/plugins'])
+for (const path of [dir + '/.codex-plugin', dir + '/assets', 'build/codex-plugin/.agents/plugins'])
   mkdir(path, { recursive: true })
 const json = (path, data) => write(path, JSON.stringify(data, null, 2))
 const nativePackages = new Set()
@@ -16,6 +16,7 @@ const bundle = async (entry, opts = {}) => {
   const { outputFiles, metafile } = await build({
     entryPoints: [entry],
     bundle: true,
+    loader: { '.png': 'dataurl' },
     minify: true,
     target: 'safari17',
     write: false,
@@ -61,6 +62,7 @@ write(
 )
 write(dir + '/ThirdPartyNotices.txt', notices(pluginPackages))
 copy('codex/plugin.json', dir + '/.codex-plugin/plugin.json')
+copy('docs/images/viewmei.png', dir + '/assets/viewmei.png')
 json(dir + '/.mcp.json', {
   mcpServers: {
     viewmei: {

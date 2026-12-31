@@ -2,8 +2,17 @@ import { App } from '@modelcontextprotocol/ext-apps'
 import { OpenAIExtensions, OpenAIFileEntrypointInputSchema } from '@openai/mcp-extensions/app'
 import { render } from '../renderer/core'
 import { reader } from '../renderer/reader'
+import icon from '../docs/images/viewmei.png'
+import { version } from './plugin.json'
 
-const app = new App({ name: 'ViewMei', version: '0.1.3' }, {}, { autoResize: false })
+const logo = new Image(26, 26)
+logo.src = icon
+logo.alt = 'ViewMei'
+logo.title = 'ViewMei'
+logo.className = 'viewmei-icon'
+document.querySelector('header')!.prepend(logo)
+
+const app = new App({ name: 'ViewMei', version }, {}, { autoResize: false })
 const ext = new OpenAIExtensions(app)
 function restorePreferences() {
   try {

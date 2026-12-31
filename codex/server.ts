@@ -3,10 +3,14 @@ import { join } from 'node:path'
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { OpenAIUiToolMetadataSchema, OpenAIFileEntrypointInputSchema } from '@openai/mcp-extensions'
-const server = new McpServer({ name: 'viewmei', version: '0.1.3' })
+import icon from '../docs/images/viewmei.png'
+import { version } from './plugin.json'
+
+const icons = [{ src: icon, mimeType: 'image/png', sizes: ['128x128'] }]
+const server = new McpServer({ name: 'viewmei', version, icons })
 const resourceUri = 'ui://viewmei/reader.html',
   mimeType = 'text/html;profile=mcp-app'
-server.registerResource('ViewMei', resourceUri, { mimeType }, async () => ({
+server.registerResource('ViewMei', resourceUri, { mimeType, icons }, async () => ({
   contents: [
     {
       uri: resourceUri,

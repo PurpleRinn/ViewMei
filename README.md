@@ -9,7 +9,7 @@ ViewMei는 한글과 표가 많은 Markdown 문서를 위한 읽기 전용 뷰�
 
 | [Mac 앱 + Quick Look](#macos-앱과-quick-look) | [Codex 플러그인](#codex-플러그인) | [수동 설치](#zip으로-수동-설치) |
 | :---: | :---: | :---: |
-| [Apple Silicon용 DMG 다운로드](https://github.com/PurpleRinn/ViewMei/releases/download/v0.1.4/ViewMei-0.1.4-arm64.dmg) | [GitHub에서 설치](#github에서-설치) · [업데이트](#플러그인-업데이트) | [플러그인 ZIP 다운로드](https://github.com/PurpleRinn/ViewMei/releases/download/v0.1.4/ViewMei-Codex-0.1.3.zip) |
+| [Apple Silicon용 DMG 다운로드](https://github.com/PurpleRinn/ViewMei/releases/download/v0.1.4/ViewMei-0.1.4-arm64.dmg) | [GitHub에서 설치](#github에서-설치) · [업데이트](#플러그인-업데이트) | [플러그인 ZIP 다운로드](https://github.com/PurpleRinn/ViewMei/releases/download/v0.1.4/ViewMei-Codex-0.1.4.zip) |
 
 ![macOS 앱에서 reading.md를 연 실제 화면. 문서 요약과 설명 열이 넓은 데이터베이스 표, 체크리스트가 보입니다.](docs/images/reading.png)
 
@@ -68,7 +68,7 @@ Quick Look 확장은 앱에 포함되어 있습니다. 앱을 종료한 상태�
 
 ## Codex 플러그인
 
-Codex 대화 옆에서 Markdown 문서를 읽으려면 플러그인만 설치하세요. Mac 앱과 독립적으로 작동합니다. [배포 브랜치](https://github.com/PurpleRinn/ViewMei/tree/codex-plugin)에 빌드된 파일이 있어 사용자가 소스를 내려받아 빌드하거나 npm 패키지를 설치할 필요가 없습니다.
+Codex 대화 옆에서 Markdown 문서를 읽으려면 플러그인만 설치하세요. 플러그인 목록에서 주황색 책 아이콘이 있는 **ViewMei**를 찾으세요. Mac 앱과 독립적으로 작동합니다. [배포 브랜치](https://github.com/PurpleRinn/ViewMei/tree/codex-plugin)에 빌드된 파일이 있어 사용자가 소스를 내려받아 빌드하거나 npm 패키지를 설치할 필요가 없습니다.
 
 **준비물**은 파일 뷰어를 지원하는 Codex 데스크톱 앱, Codex CLI, Node.js 24입니다. GitHub에서 설치할 때는 Git도 필요합니다. 터미널에서 `codex --version`, `node --version`, `git --version`으로 확인하세요. Codex가 `node`를 실행할 수 있도록 PATH에 등록되어 있어야 합니다.
 
@@ -107,7 +107,7 @@ codex plugin add viewmei@viewmei
 
 ### ZIP으로 수동 설치
 
-Git을 사용하기 어려울 때는 [ViewMei-Codex-0.1.3.zip](https://github.com/PurpleRinn/ViewMei/releases/download/v0.1.4/ViewMei-Codex-0.1.3.zip)을 내려받습니다. GitHub 설치와 ZIP 설치 중 하나만 사용하세요.
+Git을 사용하기 어려울 때는 [ViewMei-Codex-0.1.4.zip](https://github.com/PurpleRinn/ViewMei/releases/download/v0.1.4/ViewMei-Codex-0.1.4.zip)을 내려받습니다. GitHub 설치와 ZIP 설치 중 하나만 사용하세요.
 
 1. ZIP을 유지할 폴더에 풉니다. 숨김 폴더인 `.agents`와 `plugins`가 함께 있는 최상위 폴더에서 터미널이나 PowerShell을 엽니다.
 2. 아래 명령으로 해당 폴더를 로컬 마켓플레이스로 등록하고 설치합니다.

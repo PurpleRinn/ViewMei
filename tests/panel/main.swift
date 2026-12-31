@@ -16,6 +16,24 @@ let escaped = String(decoding: try JSONEncoder().encode(panel), as: UTF8.self).r
 web.loadHTMLString(html.replacingOccurrences(of: "__PANEL__", with: escaped),
   baseURL: URL(string: "https://viewmei.test/"))
 let steps: [(String, String, String)] = [
+  (
+    """
+    (() => {
+      const logo = d.querySelector('header .viewmei-icon')
+      return logo?.naturalWidth === 128 && logo.offsetWidth === 26 && logo.alt === 'ViewMei'
+        ? 'logo' : 'missing'
+    })()
+    """, "logo", "panel.width = '320'"
+  ),
+  (
+    """
+    (() => {
+      const header = d.querySelector('header')
+      return !header.querySelector('.viewmei-icon').offsetWidth && header.scrollWidth <= header.clientWidth
+        ? 'compact header' : 'overflow'
+    })()
+    """, "compact header", "panel.width = '400'"
+  ),
   ("d.querySelector('h1')?.innerText", "첫 문서", "d.querySelector('table').style.minWidth='900px'"),
   (
     """
