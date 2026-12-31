@@ -6,11 +6,17 @@ func isMarkdown(_ url: URL) -> Bool {
   url.isFileURL && ["md", "markdown"].contains(url.pathExtension.lowercased())
 }
 
+@MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
   var documents = [URL: Viewer]()
   private var startWindow: NSWindow?
+  private let updates = AppUpdates()
   var panel: NSOpenPanel?
   var cascade = NSPoint.zero
+  func applicationDidFinishLaunching(_ notification: Notification) {
+    Task { await updates.check() }
+  }
+
   func applicationWillFinishLaunching(_ notification: Notification) {
     let bar = NSMenu()
     NSApp.mainMenu = bar
@@ -83,7 +89,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
   private func showStart(settings: Bool) {
     guard panel == nil else { return }
     let window = startWindow ?? NSWindow(
-      contentRect: NSRect(x: 0, y: 0, width: 792, height: 494),
+      contentRect: NSRect(x: 0, y: 0, width: 792, height: min(650, NSScreen.main?.visibleFrame.height ?? 650)),
       styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
       backing: .buffered, defer: false)
     if startWindow == nil {
@@ -98,6 +104,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     let root = StartView(
       choose: { [weak self] in self?.choose() },
       open: { [weak self] urls in urls.forEach { self?.open($0) } },
+      updates: updates,
       settings: settings)
     let host = NSHostingView(rootView: root)
     host.sizingOptions = []
@@ -149,7 +156,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
   }
 }
 let app = NSApplication.shared
-let owner = AppDelegate()
+let owner = MainActor.assumeIsolated { AppDelegate() }
 app.delegate = owner
 app.setActivationPolicy(.regular)
 app.run()

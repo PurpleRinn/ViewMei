@@ -10,7 +10,7 @@ def save(to, data):
 def common(name,kind,suffix=''):
     return dict(CFBundleName=name,CFBundleExecutable=name,CFBundleDisplayName=name,
         CFBundleIdentifier=identity+suffix,CFBundleInfoDictionaryVersion='6.0',CFBundlePackageType=kind,
-        CFBundleVersion='7',CFBundleShortVersionString=version,LSMinimumSystemVersion='14.0',
+        CFBundleVersion='8',CFBundleShortVersionString=version,LSMinimumSystemVersion='14.0',
         CFBundleDevelopmentRegion='ko',CFBundleLocalizations=['ko','en'])
 save(app/'Info.plist',dict(**common('ViewMei','APPL'),NSPrincipalClass='NSApplication',
     CFBundleIconFile='ViewMei.icns', NSHighResolutionCapable=True, NSAppTransportSecurity={'NSAllowsArbitraryLoads':False},

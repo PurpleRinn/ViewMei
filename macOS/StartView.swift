@@ -12,6 +12,7 @@ struct StartView: View {
   }
   let choose: () -> Void
   let open: ([URL]) -> Void
+  @ObservedObject var updates: AppUpdates
   @State var settings: Bool
   @State private var recents = NSDocumentController.shared.recentDocumentURLs.filter(isMarkdown)
   @State private var dropping = false
@@ -23,7 +24,6 @@ struct StartView: View {
   @State private var changingDefault = false
   @State private var defaultFailed = false
   private let markdown = UTType(importedAs: "net.daringfireball.markdown")
-  private let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
 
   var body: some View {
     HStack(spacing: 0) {
@@ -156,7 +156,9 @@ struct StartView: View {
 
   private var preferences: some View {
     ScrollView {
-      VStack(alignment: .leading, spacing: 16) {
+      VStack(alignment: .leading, spacing: 24) {
+        UpdateSettings(updates: updates)
+        Divider()
         HStack {
           Text("Markdown 기본 앱").font(.headline)
           Spacer()
@@ -167,9 +169,9 @@ struct StartView: View {
           }
         }
         Divider()
-        PluginSettings()
-        Divider()
         ReadingSettings()
+        Divider()
+        PluginSettings()
       }
       .padding(.horizontal, 32).padding(.bottom, 24).padding(.top, 4)
     }
@@ -215,8 +217,13 @@ struct StartView: View {
         Image(systemName: icon).frame(width: 18)
         Text(name).fontWeight(selected ? .semibold : .regular)
         Spacer()
-        if icon == "gearshape", let version {
-          Text("v" + version).font(.caption).foregroundStyle(.secondary)
+        if icon == "gearshape" {
+          if updates.updateURL != nil {
+            Label("새 버전", systemImage: "arrow.up.circle.fill")
+              .font(.caption.weight(.medium)).foregroundStyle(Color.accentColor)
+          } else {
+            Text("v" + updates.current).font(.caption).foregroundStyle(.secondary)
+          }
         }
       }
       .padding(.horizontal, 12).frame(height: 34)
@@ -263,6 +270,61 @@ private struct RecentRow: View {
       .contentShape(Rectangle())
     }
     .buttonStyle(.plain).help(url.path).onHover { hovering = $0 }
+  }
+}
+
+private struct UpdateSettings: View {
+  @ObservedObject var updates: AppUpdates
+
+  private var latest: String {
+    if case let .latest(version) = updates.status { return version }
+    return "—"
+  }
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 10) {
+      HStack {
+        Text("버전 업데이트").font(.headline)
+        Spacer()
+        Button("업데이트 확인") { Task { await updates.check() } }
+          .disabled(updates.status == .checking)
+      }
+      HStack(spacing: 10) {
+        Text("현재 버전").foregroundStyle(.secondary)
+        Text(updates.current)
+        Divider().frame(height: 13).padding(.horizontal, 4)
+        Text("최신 버전").foregroundStyle(.secondary)
+        Text(latest)
+      }
+      .monospacedDigit()
+      Group {
+        switch updates.status {
+        case .idle, .checking:
+          HStack {
+            ProgressView().controlSize(.small)
+            Text("업데이트를 확인하고 있습니다.").foregroundStyle(.secondary)
+          }
+        case .failed:
+          Label("최신 버전을 확인하지 못했습니다. 다시 시도해 주세요.", systemImage: "exclamationmark.circle")
+            .foregroundStyle(.secondary)
+        case .latest:
+          if let url = updates.updateURL {
+            HStack {
+              Text("새 버전이 있습니다.")
+              Link("GitHub에서 보기 ↗", destination: url)
+            }
+          } else {
+            Label {
+              Text("최신 앱입니다.")
+            } icon: {
+              Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+            }
+          }
+        }
+      }
+      .font(.callout)
+      .fixedSize(horizontal: false, vertical: true)
+    }
   }
 }
 

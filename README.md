@@ -9,7 +9,7 @@ ViewMei는 한글과 표가 많은 Markdown 문서를 위한 읽기 전용 뷰�
 
 | [Mac 앱 + Quick Look](#macos-앱과-quick-look) | [Codex 플러그인](#codex-플러그인) | [수동 설치](#zip으로-수동-설치) |
 | :---: | :---: | :---: |
-| [Apple Silicon용 DMG 다운로드](https://github.com/PurpleRinn/ViewMei/releases/download/v0.1.4/ViewMei-0.1.4-arm64.dmg) | [GitHub에서 설치](#github에서-설치) · [업데이트](#플러그인-업데이트) | [플러그인 ZIP 다운로드](https://github.com/PurpleRinn/ViewMei/releases/download/v0.1.4/ViewMei-Codex-0.1.4.zip) |
+| [Apple Silicon용 DMG 다운로드](https://github.com/PurpleRinn/ViewMei/releases/download/v0.1.5/ViewMei-0.1.5-arm64.dmg) | [GitHub에서 설치](#github에서-설치) · [업데이트](#플러그인-업데이트) | [플러그인 ZIP 다운로드](https://github.com/PurpleRinn/ViewMei/releases/download/v0.1.5/ViewMei-Codex-0.1.4.zip) |
 
 ![macOS 앱에서 reading.md를 연 실제 화면. 문서 요약과 설명 열이 넓은 데이터베이스 표, 체크리스트가 보입니다.](docs/images/reading.png)
 
@@ -46,9 +46,9 @@ Mac 앱과 Codex 패널은 마지막으로 선택한 **본문 너비와 배율**
 
 ## macOS 앱과 Quick Look
 
-**macOS 14 이상 · Apple Silicon · v0.1.4 사전 릴리즈**
+**macOS 14 이상 · Apple Silicon · v0.1.5 사전 릴리즈**
 
-1. [GitHub Releases](https://github.com/PurpleRinn/ViewMei/releases/tag/v0.1.4)에서 `ViewMei-0.1.4-arm64.dmg`를 내려받습니다.
+1. [GitHub Releases](https://github.com/PurpleRinn/ViewMei/releases/tag/v0.1.5)에서 `ViewMei-0.1.5-arm64.dmg`를 내려받습니다.
 2. DMG를 열고 **ViewMei.app**을 **Applications** 폴더로 끌어다 놓습니다.
 3. 응용 프로그램에서 ViewMei를 실행하고 기본 앱 여부를 선택한 뒤 ⌘O로 `.md` 또는 `.markdown` 파일을 엽니다.
 
@@ -65,6 +65,14 @@ Quick Look 확장은 앱에 포함되어 있습니다. 앱을 종료한 상태�
 응용 프로그램 폴더에 설치하고 처음 시작 화면을 열면 Markdown 기본 앱을 선택할 수 있습니다. **기본 앱으로 설정**을 선택하면 Finder에서 `.md`와 `.markdown` 파일을 더블클릭할 때 바로 문서가 열립니다. 이미 ViewMei가 기본 앱이면 다시 묻지 않습니다.
 
 **현재 설정 유지**를 선택해도 나중에 **설정**(⌘,)에서 **Markdown 기본 앱 → ViewMei로 설정**을 누를 수 있습니다. 여기서 새로 여는 문서의 본문 너비와 글자 배율도 조절할 수 있습니다.
+
+### Mac 앱 업데이트
+
+ViewMei는 앱을 실행할 때 한 번만 GitHub에서 최신 Mac 버전을 확인합니다. 새 버전이 있으면 시작 화면 왼쪽 **설정** 옆에 **새 버전**이 표시됩니다. 문서를 읽는 중에는 팝업이 뜨지 않습니다.
+
+**설정 → 버전 업데이트**에서 현재 버전과 최신 버전을 비교할 수 있습니다. 인터넷 연결이 끊겼다면 다시 연결한 뒤 **업데이트 확인**을 누르세요.
+
+새 버전이 있으면 **GitHub에서 보기**를 눌러 DMG를 내려받고, ViewMei를 종료한 뒤 응용 프로그램 폴더의 앱을 교체하세요. v0.1.4 이하의 공개 버전은 [v0.1.5 릴리즈](https://github.com/PurpleRinn/ViewMei/releases/tag/v0.1.5)에서 직접 업데이트해 주세요.
 
 ## Codex 플러그인
 
@@ -107,7 +115,7 @@ codex plugin add viewmei@viewmei
 
 ### ZIP으로 수동 설치
 
-Git을 사용하기 어려울 때는 [ViewMei-Codex-0.1.4.zip](https://github.com/PurpleRinn/ViewMei/releases/download/v0.1.4/ViewMei-Codex-0.1.4.zip)을 내려받습니다. GitHub 설치와 ZIP 설치 중 하나만 사용하세요.
+Git을 사용하기 어려울 때는 [ViewMei-Codex-0.1.4.zip](https://github.com/PurpleRinn/ViewMei/releases/download/v0.1.5/ViewMei-Codex-0.1.4.zip)을 내려받습니다. GitHub 설치와 ZIP 설치 중 하나만 사용하세요.
 
 1. ZIP을 유지할 폴더에 풉니다. 숨김 폴더인 `.agents`와 `plugins`가 함께 있는 최상위 폴더에서 터미널이나 PowerShell을 엽니다.
 2. 아래 명령으로 해당 폴더를 로컬 마켓플레이스로 등록하고 설치합니다.
