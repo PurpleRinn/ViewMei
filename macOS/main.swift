@@ -1,8 +1,14 @@
 import AppKit
+import SwiftUI
 import UniformTypeIdentifiers
+
+func isMarkdown(_ url: URL) -> Bool {
+  url.isFileURL && ["md", "markdown"].contains(url.pathExtension.lowercased())
+}
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
   var documents = [URL: Viewer]()
+  private var startWindow: NSWindow?
   var panel: NSOpenPanel?
   var cascade = NSPoint.zero
   func applicationWillFinishLaunching(_ notification: Notification) {
@@ -20,11 +26,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
       withTitle: "ViewMei에 관하여", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)),
       keyEquivalent: "")
     app.addItem(.separator())
+    app.addItem(withTitle: "설정…", action: #selector(settings), keyEquivalent: ",").target = self
+    app.addItem(.separator())
     app.addItem(
       withTitle: "ViewMei 가리기", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
     app.addItem(
       withTitle: "ViewMei 종료", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
     let files = menu("파일")
+    files.addItem(withTitle: "시작 화면", action: #selector(home), keyEquivalent: "n").target = self
     files.addItem(withTitle: "열기…", action: #selector(choose), keyEquivalent: "o").target = self
     files.addItem(withTitle: "닫기", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
     let edit = menu("편집")
@@ -60,13 +69,40 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
   }
   func applicationShouldOpenUntitledFile(_ sender: NSApplication) -> Bool {
-    choose()
+    if documents.isEmpty && startWindow?.isVisible != true { home() }
     return false
   }
   func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool
   {
-    if !flag { choose() }
+    if !flag { home() }
     return true
+  }
+  @objc func home() { showStart(settings: false) }
+  @objc func settings() { showStart(settings: true) }
+
+  private func showStart(settings: Bool) {
+    guard panel == nil else { return }
+    let window = startWindow ?? NSWindow(
+      contentRect: NSRect(x: 0, y: 0, width: 792, height: 494),
+      styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
+      backing: .buffered, defer: false)
+    if startWindow == nil {
+      startWindow = window
+      window.title = "ViewMei"
+      window.titleVisibility = .hidden
+      window.titlebarAppearsTransparent = true
+      window.isReleasedWhenClosed = false
+      window.minSize = NSSize(width: 660, height: 400)
+      window.center()
+    }
+    let root = StartView(
+      choose: { [weak self] in self?.choose() },
+      open: { [weak self] urls in urls.forEach { self?.open($0) } },
+      settings: settings)
+    let host = NSHostingView(rootView: root)
+    host.sizingOptions = []
+    window.contentView = host
+    window.makeKeyAndOrderFront(nil)
   }
   func application(_ application: NSApplication, open urls: [URL]) {
     panel?.cancel(nil)
@@ -78,17 +114,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     panel = picker
     picker.allowedContentTypes = ["md", "markdown"].compactMap { UTType(filenameExtension: $0) }
     picker.allowsMultipleSelection = true
-    picker.begin { [weak self] response in
+    picker.prompt = "ViewMei로 열기"
+    let completion: (NSApplication.ModalResponse) -> Void = { [weak self] response in
       self?.panel = nil
       if response == .OK {
         picker.urls.forEach { self?.open($0) }
-      } else if self?.documents.isEmpty == true && response == .cancel {
-        NSApp.deactivate()
       }
+    }
+    if let parent = NSApp.keyWindow {
+      picker.beginSheetModal(for: parent, completionHandler: completion)
+    } else {
+      picker.begin(completionHandler: completion)
     }
   }
   func open(_ url: URL) {
-    guard url.isFileURL, ["md", "markdown"].contains(url.pathExtension.lowercased()) else { return }
+    guard isMarkdown(url) else { return }
+    startWindow?.orderOut(nil)
     let key = url.standardizedFileURL
     if let existing = documents[key] {
       existing.window.makeKeyAndOrderFront(nil)

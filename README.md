@@ -1,4 +1,4 @@
-# ViewMei - markdown viewer for mac
+# <img src="docs/images/viewmei.png" width="44" alt="" align="absmiddle"> ViewMei - markdown viewer for mac
 
 ViewMei는 한글과 표가 많은 Markdown 문서를 위한 읽기 전용 뷰어입니다. Mac에서 파일을 열거나 Finder에서 스페이스바로 미리 볼 수 있습니다. Codex에서는 대화 옆에서 에이전트가 작성한 문서를 읽을 수 있습니다.
 
@@ -51,6 +51,18 @@ Mac 앱과 Codex 패널은 마지막으로 선택한 **본문 너비와 배율**
 
 Quick Look 확장은 앱에 포함되어 있습니다. 앱을 종료한 상태에서도 Finder에서 파일을 선택하고 스페이스바를 누르면 본문을 볼 수 있습니다. 다른 화면이 나온다면 시스템 설정에서 **Quick Look**을 검색해 확장의 활성화 상태를 확인하세요. 목차와 검색은 앱이나 Codex에서 사용합니다.
 
+### 시작 화면과 기본 앱 설정
+
+> 시작 화면과 설정은 [현재 소스에서 빌드한 앱](#소스에서-mac-앱-빌드)에 포함되어 있습니다. v0.1.3 DMG에서는 앱을 실행하면 파일 선택 창이 열립니다.
+
+![ViewMei 시작 화면. 왼쪽에 파일 열기와 설정이 있고, 오른쪽에 최근 문서 목록과 파일을 끌어놓는 영역이 있습니다.](docs/images/start.png)
+
+앱만 실행하면 시작 화면이 열립니다. **파일 열기**(⌘O)를 누르거나, 최근 문서를 선택하거나, Markdown 파일을 창에 끌어놓으세요. 문서를 읽다가 ⌘N을 누르면 시작 화면으로 돌아갈 수 있습니다.
+
+응용 프로그램 폴더에 설치하고 처음 시작 화면을 열면 Markdown 기본 앱을 선택할 수 있습니다. **기본 앱으로 설정**을 선택하면 Finder에서 `.md`와 `.markdown` 파일을 더블클릭할 때 바로 문서가 열립니다. 이미 ViewMei가 기본 앱이면 다시 묻지 않습니다.
+
+**현재 설정 유지**를 선택해도 나중에 **설정**(⌘,)에서 **Markdown 기본 앱 → ViewMei로 설정**을 누를 수 있습니다. 여기서 새로 여는 문서의 본문 너비와 글자 배율도 조절할 수 있습니다.
+
 ## Codex 플러그인
 
 Codex 대화 옆에서 Markdown 문서를 읽으려면 플러그인만 설치하세요. Mac 앱과 독립적으로 작동합니다. [배포 브랜치](https://github.com/PurpleRinn/ViewMei/tree/codex-plugin)에 빌드된 파일이 있어 사용자가 소스를 내려받아 빌드하거나 npm 패키지를 설치할 필요가 없습니다.
@@ -58,6 +70,8 @@ Codex 대화 옆에서 Markdown 문서를 읽으려면 플러그인만 설치하
 **준비물**은 파일 뷰어를 지원하는 Codex 데스크톱 앱, Codex CLI, Node.js 24입니다. GitHub에서 설치할 때는 Git도 필요합니다. 터미널에서 `codex --version`, `node --version`, `git --version`으로 확인하세요. Codex가 `node`를 실행할 수 있도록 PATH에 등록되어 있어야 합니다.
 
 ### GitHub에서 설치
+
+Mac 앱에 시작 화면이 있다면 **설정 → Codex 플러그인 → 설치 명령 복사**를 누르세요. 아래 두 줄이 함께 복사됩니다. 터미널에 붙여넣고 실행하면 설치됩니다.
 
 macOS 터미널과 Windows PowerShell에서 같은 명령을 사용합니다. Windows에서는 아직 실제 패널 동작을 검증하지 않았습니다.
 

@@ -46,6 +46,15 @@ test('large DB fixture', () => {
 })
 const marketplace = resolve('build/codex-plugin')
 const plugin = process.env.VIEWMEI_PLUGIN || resolve(marketplace, 'plugins/viewmei')
+test('Mac settings and README offer the same Codex install commands', () => {
+  const readme = readFileSync('README.md', 'utf8')
+  const settings = readFileSync('macOS/StartView.swift', 'utf8')
+  const commands = readme.split('### GitHub에서 설치')[1].split('```sh\n')[1].split('\n```')[0]
+  assert.deepEqual(
+    settings.split('\n').map(line => line.trim()).filter(line => line.startsWith('codex plugin ')),
+    commands.split('\n'),
+  )
+})
 test('marketplace and portable runtime', () => {
   const load = (path) => JSON.parse(readFileSync(path, 'utf8'))
   const catalog = load(marketplace + '/.agents/plugins/marketplace.json')
