@@ -52,6 +52,8 @@ enum ViewMeiReleases {
 
 @MainActor
 final class AppUpdates: ObservableObject {
+  static let skippedVersionKey = "updates.skippedVersion"
+
   enum Status: Equatable {
     case idle, checking, latest(String), failed
   }
@@ -59,13 +61,16 @@ final class AppUpdates: ObservableObject {
   let current: String
   @Published private(set) var status: Status = .idle
   private let fetch: @MainActor () async throws -> String
+  private let offer: @MainActor (String) -> Void
 
   init(
     current: String = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "—",
+    offer: @escaping @MainActor (String) -> Void = { _ in },
     fetch: @escaping @MainActor () async throws -> String = ViewMeiReleases.fetch
   ) {
     self.current = current
     self.fetch = fetch
+    self.offer = offer
   }
 
   var updateURL: URL? {
@@ -74,11 +79,22 @@ final class AppUpdates: ObservableObject {
     return URL(string: "https://github.com/PurpleRinn/ViewMei/releases/tag/v\(version)")
   }
 
-  func check() async {
+  func showsBadge(skipping skipped: String) -> Bool {
+    guard case let .latest(version) = status else { return false }
+    return version != skipped && updateURL != nil
+  }
+
+  func offerInstallation() {
+    guard case let .latest(version) = status, updateURL != nil else { return }
+    offer(version)
+  }
+
+  func check(interactive: Bool = false) async {
     guard status != .checking else { return }
     status = .checking
     do {
       status = .latest(try await fetch())
+      if interactive { offerInstallation() }
     } catch {
       status = .failed
     }

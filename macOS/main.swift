@@ -10,7 +10,7 @@ func isMarkdown(_ url: URL) -> Bool {
 final class AppDelegate: NSObject, NSApplicationDelegate {
   var documents = [URL: Viewer]()
   private var startWindow: NSWindow?
-  private let updates = AppUpdates()
+  private lazy var updates = AppUpdates(offer: UpdateInstaller().present)
   var panel: NSOpenPanel?
   var cascade = NSPoint.zero
   func applicationDidFinishLaunching(_ notification: Notification) {

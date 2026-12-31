@@ -19,6 +19,7 @@ struct StartView: View {
   @State private var confirmClear = false
   @State private var invalidDrop = false
   @AppStorage("reader.defaultOffered") private var defaultOffered = false
+  @AppStorage(AppUpdates.skippedVersionKey) private var skippedVersion = ""
   @State private var offerDefault = false
   @State private var isDefault = false
   @State private var changingDefault = false
@@ -218,7 +219,7 @@ struct StartView: View {
         Text(name).fontWeight(selected ? .semibold : .regular)
         Spacer()
         if icon == "gearshape" {
-          if updates.updateURL != nil {
+          if updates.showsBadge(skipping: skippedVersion) {
             Label("새 버전", systemImage: "arrow.up.circle.fill")
               .font(.caption.weight(.medium)).foregroundStyle(Color.accentColor)
           } else {
@@ -286,7 +287,7 @@ private struct UpdateSettings: View {
       HStack {
         Text("버전 업데이트").font(.headline)
         Spacer()
-        Button("업데이트 확인") { Task { await updates.check() } }
+        Button("업데이트 확인") { Task { await updates.check(interactive: true) } }
           .disabled(updates.status == .checking)
       }
       HStack(spacing: 10) {
@@ -311,8 +312,13 @@ private struct UpdateSettings: View {
           if let url = updates.updateURL {
             HStack {
               Text("새 버전이 있습니다.")
-              Link("GitHub에서 보기 ↗", destination: url)
+              Link("변경 사항 ↗", destination: url)
+              Spacer()
+              Button("설치하기…", action: updates.offerInstallation)
+                .buttonStyle(.borderedProminent)
             }
+          } else if latest != updates.current {
+            Text("현재 버전이 공개 버전보다 높습니다.").foregroundStyle(.secondary)
           } else {
             Label {
               Text("최신 앱입니다.")

@@ -22,12 +22,22 @@ struct UpdateTests {
     print("pass numeric tags, pre-releases, Mac assets and invalid responses")
 
     for current in ["0.1.9", "0.1.10", "0.2.0"] {
-      let updates = AppUpdates(current: current) { latest }
+      var offers: [String] = []
+      let updates = AppUpdates(current: current, offer: { offers.append($0) }) { latest }
       await updates.check()
+      precondition(offers.isEmpty)
+      precondition(!updates.showsBadge(skipping: latest))
+      precondition(updates.showsBadge(skipping: "0.1.9") == (current == "0.1.9"))
+      await updates.check(interactive: true)
       precondition(updates.status == .latest(latest))
       if current == "0.1.9" {
+        precondition(offers == [latest])
+        updates.offerInstallation()
+        precondition(offers == [latest, latest])
         precondition(updates.updateURL?.absoluteString == "https://github.com/PurpleRinn/ViewMei/releases/tag/v0.1.10")
       } else {
+        updates.offerInstallation()
+        precondition(offers.isEmpty)
         precondition(updates.updateURL == nil)
       }
     }
@@ -35,13 +45,13 @@ struct UpdateTests {
 
     var calls = 0
     var pending: CheckedContinuation<String, Error>?
-    let updates = AppUpdates(current: "0.1.9") {
+    let updates = AppUpdates(current: "0.1.9", fetch: {
       calls += 1
       if calls == 1 {
         return try await withCheckedThrowingContinuation { pending = $0 }
       }
       return latest
-    }
+    })
     let first = Task { await updates.check() }
     while pending == nil { await Task.yield() }
     await updates.check()
